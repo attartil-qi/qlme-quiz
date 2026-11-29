@@ -80,6 +80,18 @@ input[type=text]{
 .opt .ref{margin-inline-start:auto; direction:ltr; font-family:'Lora',serif; font-size:.75rem; color:var(--teal);}
 .opt.correct{border-color:var(--good); background:rgba(47,122,79,.12);}
 .opt.wrong{border-color:var(--danger); background:rgba(164,52,42,.12);}
+.opt-body{display:flex; flex-direction:column; align-items:flex-start; gap:2px; flex:1;}
+.opt-ar{line-height:1.9;}
+.tr-link{direction:ltr; unicode-bidi:isolate; font-family:'Lora',serif; font-size:.78rem; color:var(--teal); text-decoration:underline; cursor:pointer;}
+.tr-pre, .opt-after{direction:ltr; unicode-bidi:isolate; font-family:'Lora',serif; font-size:.86rem; color:var(--text); text-align:left; line-height:1.45;}
+.tr-pre{color:var(--teal);}
+.opt-after{align-self:stretch;}
+.opt-after .tr{font-style:italic;}
+.opt-after .why{display:block; margin-top:3px; color:var(--emerald); font-weight:600;}
+.opt-after .src{font-size:.74rem; color:var(--teal); font-style:normal;}
+.feedback .ex{display:block; margin-top:6px; color:var(--text);}
+.basmeih{background:var(--parchment); border:1px solid var(--gold); border-radius:8px; padding:10px 12px; margin:8px 0 12px; font-size:.88rem; line-height:1.5;}
+.basmeih b{color:var(--emerald); display:block; margin-bottom:4px; font-size:.8rem;}
 .hidden{display:none !important;}
 .result-score{font-size:2.2rem; color:var(--emerald); font-weight:700; text-align:center; margin:6px 0;}
 .result-sub{text-align:center; color:var(--teal); margin-bottom:16px;}
@@ -177,9 +189,13 @@ const QUESTIONS = [
    explain:"Kata sifat dikenali apabila dua isim berturutan mempunyai baris akhir yang sama. 'Isim kedua berkasrah' ialah ciri kata sandaran (idhafah), manakala ال dan tanwin ialah tanda isim biasa."},
   {id:3, type:'single', arabicOptions:true,
    prompt:"Kenal pasti kata sifat daripada pilihan di bawah.",
-   options:["عِيشَةٍ رَّاضِيَةٍ","إِنَّ الإِنسَانَ","يَكُونُ النَّاسُ","خَفَّتْ مَوَازِنُهُ"],
+   options:["عِيشَةٍ رَّاضِيَةٍ","إِنَّ الإِنسَانَ","يَكُونُ النَّاسُ","خَفَّتْ مَوَازِينُهُ"],
+   optWbw:["kehidupan · memuaskan","sesungguhnya · manusia","adalah · manusia","ringan · timbangannya"],
+   optTr:["kehidupan yang senang lenang","Sesungguhnya manusia","manusia menjadi","ringan timbangan amal baiknya"],
+   optSrc:["Al-Qari'ah 101:7","Al-'Asr 103:2","Al-Qari'ah 101:4","Al-Qari'ah 101:8"],
+   optWhy:["Kata sifat: isim + isim, sama jantina (feminin), bilangan (mufrad), jenis (tanwin) dan baris akhir (kasrah).","Bukan kata sifat: إِنَّ ialah harf, bukan isim.","Bukan kata sifat: يَكُونُ ialah fe'il, bukan isim.","Bukan kata sifat: خَفَّتْ ialah fe'il, bukan isim."],
    correct:[0],
-   explain:"عِيشَةٍ رَّاضِيَةٍ (kehidupan yang menyenangkan) ialah kata sifat: dua isim berturutan yang sama jantina, bilangan, jenis (tanwin) dan baris akhir. إِنَّ الإِنسَانَ (sesungguhnya manusia) ialah harf + isim, يَكُونُ النَّاسُ (manusia akan menjadi) ialah fe'il + isim, dan خَفَّتْ مَوَازِنُهُ (ringan timbangannya) ialah fe'il + isim."},
+   explain:"عِيشَةٍ رَّاضِيَةٍ (kehidupan yang senang lenang) ialah kata sifat: dua isim berturutan yang sama jantina, bilangan, jenis (tanwin) dan baris akhir. إِنَّ الإِنسَانَ (sesungguhnya manusia) ialah harf + isim, يَكُونُ النَّاسُ (manusia menjadi) ialah fe'il + isim, dan خَفَّتْ مَوَازِينُهُ (ringan timbangan amal baiknya) ialah fe'il + isim."},
   {id:4, type:'single',
    prompt:"Antara berikut, yang manakah ciri-ciri kata sifat?",
    options:["Isim pertama ada ال, dan isim kedua ada tanwin.","Isim pertama ada ال dan tanwin, dan isim kedua juga ada ال dan tanwin.","Isim pertama ada ال dan berakhir dengan kasrah, dan isim kedua juga ada ال dan berakhir dengan kasrah.","Isim pertama ada ال dan berakhir dengan kasrah, dan isim kedua ada ال dan berakhir dengan fathah."],
@@ -188,35 +204,54 @@ const QUESTIONS = [
   {id:5, type:'single', arabicOptions:true, bigArabic:true,
    prompt:"Antara berikut, yang manakah contoh kata sifat?",
    options:["الْجِنَّةِ وَالنَّاسِ","صُدُورِ النَّاسِ","الْوَسْوَاسِ الْخَنَّاسِ","مَلِكِ النَّاسِ"],
+   optWbw:["jin · dan manusia","dada · manusia","bisikkan · menunggu-nunggu/bersembunyi","Rajanya · manusia"],
+   optTr:["jin dan manusia","hati manusia","pembisik penghasut yang timbul tenggelam","Yang Menguasai sekalian manusia"],
+   optSrc:["An-Nas 114:6","An-Nas 114:5","An-Nas 114:4","An-Nas 114:2"],
+   optWhy:["Bukan kata sifat: dua isim ini dipisahkan oleh huruf وَ (dan).","Bukan kata sifat: kata sandaran (idhafah). Isim pertama tiada ال dan isim kedua berbaris bawah.","Kata sifat: kedua-duanya ada ال, berbaris bawah (kasrah), mufrad dan maskulin.","Bukan kata sifat: kata sandaran (idhafah). Isim pertama tiada ال dan isim kedua berbaris bawah."],
    correct:[2],
-   explain:"الْوَسْوَاسِ الْخَنَّاسِ (pembisik yang bersembunyi) ialah kata sifat: kedua-duanya ada ال, berkasrah, mufrad dan maskulin. الْجِنَّةِ وَالنَّاسِ (jin dan manusia) dipisahkan oleh huruf و, manakala صُدُورِ النَّاسِ (dada-dada manusia) dan مَلِكِ النَّاسِ (raja manusia) ialah kata sandaran."},
+   explain:"الْوَسْوَاسِ الْخَنَّاسِ (pembisik penghasut yang timbul tenggelam) ialah kata sifat: kedua-duanya ada ال, berkasrah, mufrad dan maskulin. الْجِنَّةِ وَالنَّاسِ (jin dan manusia) dipisahkan oleh huruf و, manakala صُدُورِ النَّاسِ (hati manusia) dan مَلِكِ النَّاسِ (Yang Menguasai sekalian manusia) ialah kata sandaran."},
   {id:6, type:'single', arabicOptions:true,
    prompt:"Antara berikut, yang manakah contoh kata sifat?",
    options:["شَرِّ غَاسِقٍ","الْجِنَّةِ وَالنَّاسِ","دِينِ اللَّهِ","الْعَزِيزُ الْحَكِيمُ"],
+   optWbw:["kejahatan · malam yang gelap","jin · dan manusia","agama · Allah","Maha Perkasa · Maha Bijaksana"],
+   optTr:["bahaya gelap","jin dan manusia","ugama Allah","Yang Maha Kuasa, lagi Maha Bijaksana"],
+   optSrc:["Al-Falaq 113:3","An-Nas 114:6","An-Nasr 110:2","Al-Jumu'ah 62:3"],
+   optWhy:["Bukan kata sifat: kata sandaran (idhafah). شَرِّ tiada ال dan tiada tanwin, manakala غَاسِقٍ bertanwin, jadi jenisnya tidak sama.","Bukan kata sifat: dua isim ini dipisahkan oleh huruf وَ (dan).","Bukan kata sifat: kata sandaran (idhafah). Isim pertama tiada ال dan isim kedua berbaris bawah.","Kata sifat: kedua-duanya ada ال dan berbaris hadapan (dhammah), mufrad dan maskulin."],
    correct:[3],
-   explain:"الْعَزِيزُ الْحَكِيمُ (Yang Maha Perkasa, Maha Bijaksana) ialah kata sifat: dua isim berturutan dengan ال dan baris akhir yang sama. شَرِّ غَاسِقٍ (kejahatan malam yang gelap) dan دِينِ اللَّهِ (agama Allah) ialah kata sandaran, manakala الْجِنَّةِ وَالنَّاسِ (jin dan manusia) dipisahkan oleh huruf و."},
+   explain:"الْعَزِيزُ الْحَكِيمُ (Yang Maha Kuasa, lagi Maha Bijaksana) ialah kata sifat: dua isim berturutan dengan ال dan baris akhir yang sama. شَرِّ غَاسِقٍ (bahaya gelap) dan دِينِ اللَّهِ (ugama Allah) ialah kata sandaran, manakala الْجِنَّةِ وَالنَّاسِ (jin dan manusia) dipisahkan oleh huruf و."},
   {id:7, type:'single', arabicOptions:true, interlinear:'ghashiyah4',
    prompt:"Kenal pasti kata sifat dalam ayat berikut. (Surah Al-Ghashiyah, ayat 4)",
    ayah:"تَصْلَىٰ نَارًا حَامِيَةً ﴿٤﴾",
    options:["تَصْلَىٰ","نَارًا","حَامِيَةً","Tiada kata sifat dalam ayat ini."],
+   optWbw:["ia memasuki","api/neraka","sangat panas",""],
+   optWhy:["Fe'il (kata kerja), bukan kata sifat.","Isim yang disifati (al-man'ut), iaitu perkataan yang diterangkan oleh kata sifat.","Kata sifat bagi نَارًا: sama-sama bertanwin fathah, feminin dan mufrad.","Salah: حَامِيَةً ialah kata sifat dalam ayat ini."],
+   basmeih:"Mereka tetap menderita bakaran neraka yang amat panas (membakar), -",
    correct:[2],
-   explain:"نَارًا حَامِيَةً (api yang sangat panas) ialah kata sifat: kedua-duanya bertanwin fathah, feminin dan mufrad. حَامِيَةً ialah sifat bagi نَارًا, manakala تَصْلَىٰ ialah fe'il."},
+   explain:"نَارًا حَامِيَةً (neraka yang amat panas) ialah kata sifat: kedua-duanya bertanwin fathah, feminin dan mufrad. حَامِيَةً ialah sifat bagi نَارًا, manakala تَصْلَىٰ ialah fe'il."},
   {id:8, type:'single', arabicOptions:true, interlinear:'ghashiyah5',
    prompt:"Kenal pasti kata sifat dalam ayat berikut. (Surah Al-Ghashiyah, ayat 5)",
    ayah:"تُسْقَىٰ مِنْ عَيْنٍ آنِيَةٍ ﴿٥﴾",
    options:["تُسْقَىٰ","عَيْنٍ","آنِيَةٍ","Tiada kata sifat dalam ayat ini."],
+   optWbw:["ia diberikan minuman","mata air","sangat panas/mendidih",""],
+   optWhy:["Fe'il (kata kerja), bukan kata sifat.","Isim yang disifati (al-man'ut), iaitu perkataan yang diterangkan oleh kata sifat.","Kata sifat bagi عَيْنٍ: sama-sama bertanwin kasrah, feminin dan mufrad.","Salah: آنِيَةٍ ialah kata sifat dalam ayat ini."],
+   basmeih:"Mereka diberi minum dari matair yang menggelegak panasnya.",
    correct:[2],
-   explain:"عَيْنٍ آنِيَةٍ (mata air yang mendidih) ialah kata sifat: kedua-duanya bertanwin kasrah, feminin dan mufrad. آنِيَةٍ ialah sifat bagi عَيْنٍ, manakala تُسْقَىٰ ialah fe'il."},
+   explain:"عَيْنٍ آنِيَةٍ (matair yang menggelegak panasnya) ialah kata sifat: kedua-duanya bertanwin kasrah, feminin dan mufrad. آنِيَةٍ ialah sifat bagi عَيْنٍ, manakala تُسْقَىٰ ialah fe'il."},
   {id:9, type:'multi', arabicOptions:true,
    prompt:"Kenal pasti kata sifat daripada frasa-frasa di bawah. Terdapat lebih daripada satu jawapan untuk soalan ini.",
    options:["وَالْقُرْآنِ الْحَكِيمِ","طَعَامِ الْمِسْكِينِ","قُرْآنٌ مَّجِيدٌ","كَذَّبَ وَتَوَلَّىٰ"],
    optRefs:["(Surah Yasin: 2)","(Surah Al-Ma'un: 3)","(Surah Al-Buruj: 21)","(Surah Al-Alaq: 13)"],
+   optWbw:["demi Al Qur'an · penuh hikmat","memberi makan · orang miskin","Quran · agung/mulia","mendustakan · dan dia berpaling"],
+   optTr:["Demi Al-Quran yang mengandungi hikmat-hikmat dan kebenaran yang tetap kukuh","makanan yang berhak diterima oleh orang miskin","Al-Quran yang tertinggi kemuliaannya","ia mendustakan (apa yang disampaikan oleh Nabi Muhammad kepadanya) serta ia berpaling ingkar"],
+   optSrc:["Yasin 36:2","Al-Ma'un 107:3","Al-Buruj 85:21","Al-'Alaq 96:13"],
+   optWhy:["Kata sifat: kedua-duanya ada ال, berbaris bawah (kasrah), mufrad dan maskulin. (وَ di hadapan ialah huruf sumpah: \"demi\".)","Bukan kata sifat: kata sandaran (idhafah). Isim pertama tiada ال dan isim kedua berbaris bawah.","Kata sifat: kedua-duanya bertanwin dhammah, mufrad dan maskulin.","Bukan kata sifat: كَذَّبَ dan تَوَلَّىٰ ialah dua fe'il (kata kerja)."],
    correct:[0,2],
-   explain:"وَالْقُرْآنِ الْحَكِيمِ (demi Al-Quran yang penuh hikmah) dan قُرْآنٌ مَّجِيدٌ (Al-Quran yang mulia) ialah kata sifat. طَعَامِ الْمِسْكِينِ (makanan orang miskin) ialah kata sandaran, manakala كَذَّبَ وَتَوَلَّىٰ (dia mendustakan dan berpaling) ialah dua fe'il."},
+   explain:"وَالْقُرْآنِ الْحَكِيمِ (demi Al-Quran yang mengandungi hikmat-hikmat) dan قُرْآنٌ مَّجِيدٌ (Al-Quran yang tertinggi kemuliaannya) ialah kata sifat. طَعَامِ الْمِسْكِينِ (makanan ... orang miskin) ialah kata sandaran, manakala كَذَّبَ وَتَوَلَّىٰ (ia mendustakan ... serta ia berpaling ingkar) ialah dua fe'il."},
   {id:10, type:'single', interlinear:'falaq',
    prompt:"Berapakah bilangan kata sifat dalam Surah Al-Falaq?",
    ayah:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾",
    options:["0","1","2","3"], correct:[0],
+   basmeihLines:["Katakanlah (wahai Muhammad); \"Aku berlindung kepada (Allah) Tuhan yang menciptakan sekalian makhluk,","\"Dari bencana makhluk-makhluk yang Ia ciptakan;","\"Dan dari bahaya gelap apabila ia masuk;","\"Dan dari kejahatan makhluk-makhluk yang menghembus-hembus pada simpulan-simpulan (dan ikatan-ikatan);","\"Dan dari kejahatan orang yang dengki apabila ia melakukan dengkinya\"."],
    explain:"Tiada kata sifat dalam Surah Al-Falaq. Pasangan isim berturutan seperti رَبِّ الْفَلَقِ، شَرِّ غَاسِقٍ، شَرِّ النَّفَّاثَاتِ dan شَرِّ حَاسِدٍ ialah kata sandaran, bukan kata sifat."}
 ];
 
@@ -291,10 +326,21 @@ function renderQuestion(){
     const input=document.createElement('input');
     input.type = q.type==='multi' ? 'checkbox' : 'radio';
     input.name='q'+q.id; input.value=i;
+    const body=document.createElement('div'); body.className='opt-body';
     const span=document.createElement('span');
     span.textContent=opt;
-    if(q.arabicOptions && !/[\u0600-\u06FF]/.test(opt)) span.className='latin-text';
-    wrap.appendChild(input); wrap.appendChild(span);
+    span.className = (q.arabicOptions && !/[\u0600-\u06FF]/.test(opt)) ? 'latin-text' : 'opt-ar';
+    body.appendChild(span);
+    // Terjemahan perkataan (quran.com, Indonesia): pelajar klik untuk lihat SEBELUM menjawab
+    if(q.optWbw && q.optWbw[i]){
+      const link=document.createElement('span'); link.className='tr-link'; link.textContent='Lihat terjemahan';
+      const pre=document.createElement('span'); pre.className='tr-pre hidden'; pre.textContent=q.optWbw[i];
+      link.addEventListener('click', e=>{ e.preventDefault(); e.stopPropagation();
+        pre.classList.toggle('hidden'); link.textContent = pre.classList.contains('hidden') ? 'Lihat terjemahan' : 'Sembunyikan terjemahan'; });
+      body.appendChild(link); body.appendChild(pre);
+    }
+    const after=document.createElement('div'); after.className='opt-after hidden'; body.appendChild(after);
+    wrap.appendChild(input); wrap.appendChild(body);
     if(q.optRefs && q.optRefs[i]){
       const ref=document.createElement('small');
       ref.className='ref'; ref.textContent=q.optRefs[i];
@@ -324,10 +370,27 @@ function checkAnswer(){
     inp.disabled=true;
   });
 
+  // Selepas menjawab: terjemahan + sebab bagi setiap pilihan
+  q.options.forEach((opt,i)=>{
+    const wrap=document.getElementById('opt-'+i);
+    const link=wrap.querySelector('.tr-link'), pre=wrap.querySelector('.tr-pre');
+    if(link) link.classList.add('hidden');
+    if(pre) pre.classList.add('hidden');
+    const after=wrap.querySelector('.opt-after');
+    let h='';
+    if(q.optTr && q.optTr[i]) h+=`<span class="tr">"${q.optTr[i]}"</span> <span class="src">(Basmeih, ${q.optSrc[i]})</span>`;
+    else if(q.optWbw && q.optWbw[i]) h+=`<span class="tr">${q.optWbw[i]}</span>`;
+    if(q.optWhy && q.optWhy[i]) h+=`<span class="why">${q.optWhy[i]}</span>`;
+    if(h){ after.innerHTML=h; after.classList.remove('hidden'); }
+  });
+
   const fb = document.getElementById('feedbackBox');
-  fb.innerHTML = isCorrect
-    ? `<div class="feedback good">Betul!</div>`
-    : `<div class="feedback bad">${q.explain}</div>`;
+  let extra='';
+  if(q.basmeih) extra=`<div class="basmeih"><b>${"Terjemahan Sheikh Abdullah Basmeih"}</b>${q.basmeih}</div>`;
+  if(q.basmeihLines) extra=`<div class="basmeih"><b>${"Terjemahan Sheikh Abdullah Basmeih"}</b>${q.basmeihLines.map((t,i)=>`${i+1}. ${t}`).join('<br>')}</div>`;
+  fb.innerHTML = (isCorrect
+    ? `<div class="feedback good"><b>Betul!</b><span class="ex">${q.explain}</span></div>`
+    : `<div class="feedback bad"><b>Belum tepat.</b><span class="ex">${q.explain}</span></div>`) + extra;
 
   if(q.interlinear){
     document.getElementById('interToggle').classList.remove('hidden');
