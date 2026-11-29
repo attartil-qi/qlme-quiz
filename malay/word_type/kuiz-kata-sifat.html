@@ -247,7 +247,7 @@ const QUESTIONS = [
    optWhy:["Kata sifat: kedua-duanya ada ال, berbaris bawah (kasrah), mufrad dan maskulin. (وَ di hadapan ialah huruf sumpah: \"demi\".)","Bukan kata sifat: kata sandaran (idhafah). Isim pertama tiada ال dan isim kedua berbaris bawah.","Kata sifat: kedua-duanya bertanwin dhammah, mufrad dan maskulin.","Bukan kata sifat: كَذَّبَ dan تَوَلَّىٰ ialah dua fe'il (kata kerja)."],
    correct:[0,2],
    explain:"وَالْقُرْآنِ الْحَكِيمِ (demi Al-Quran yang mengandungi hikmat-hikmat) dan قُرْآنٌ مَّجِيدٌ (Al-Quran yang tertinggi kemuliaannya) ialah kata sifat. طَعَامِ الْمِسْكِينِ (makanan ... orang miskin) ialah kata sandaran, manakala كَذَّبَ وَتَوَلَّىٰ (ia mendustakan ... serta ia berpaling ingkar) ialah dua fe'il."},
-  {id:10, type:'single', interlinear:'falaq',
+  {id:10, type:'single', interlinear:'falaq', interBefore:true,
    prompt:"Berapakah bilangan kata sifat dalam Surah Al-Falaq?",
    ayah:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾",
    options:["0","1","2","3"], correct:[0],
@@ -300,7 +300,7 @@ function renderQuestion(){
   if(q.ayah){ ayahBox.textContent=q.ayah; ayahBox.classList.remove('hidden'); }
   else { ayahBox.classList.add('hidden'); }
 
-  // Terjemahan perkataan hanya ditunjukkan SELEPAS pelajar menjawab
+  // Terjemahan perkataan ditunjukkan SELEPAS pelajar menjawab (kecuali soalan bertanda interBefore: pelajar boleh klik sebelum menjawab)
   const interToggle = document.getElementById('interToggle');
   const interBox = document.getElementById('interlinearBox');
   interBox.classList.remove('show'); interBox.innerHTML='';
@@ -315,7 +315,7 @@ function renderQuestion(){
       });
     });
   }
-  interToggle.classList.add('hidden');
+  interToggle.classList.toggle('hidden', !(interData && q.interBefore));
 
   const box = document.getElementById('optionsBox');
   box.innerHTML='';
