@@ -46,6 +46,7 @@ button.alt{background:#fff;color:var(--teal-d);border:1px solid var(--teal)}
 .pass{color:var(--ok);font-weight:600}.fail{color:var(--bad);font-weight:600}.status{text-align:center;font-size:.9rem;min-height:1.3em}
 .ayahtxt{font-size:1.75rem;line-height:2.3;background:var(--parchment);border:1px solid var(--gold-l);border-radius:10px;padding:10px 14px;margin-bottom:14px;text-align:right}
 .ayahtxt .tgt{border:2px solid var(--bad);border-radius:6px;padding:0 5px}
+.rtlf{unicode-bidi:isolate;display:inline-block;white-space:nowrap}
 footer{text-align:center;font-size:.85rem;color:var(--teal-d);margin-top:24px}
 </style>
 </head>
@@ -112,7 +113,7 @@ ms:{title:"Kuiz Intonasi 2: 'Lam' Amr",badge:"Perintah & Larangan · Intonasi 2"
 };
 const t = k => UI[QUIZ_LANGUAGE][k];
 const T = o => (typeof o === "string") ? o : o[QUIZ_LANGUAGE];
-const AR = s => s.replace(/[؀-ۿࣰ-ࣿ]+(?:\s[؀-ۿࣰ-ࣿ]+)*/g, m => '<bdi class="arabic">' + m + '</bdi>');
+const AR = s => s.replace(/\{\{(.*?)\}\}/g, '<span class="rtlf" dir="rtl">$1</span>').replace(/[؀-ۿࣰ-ࣿ]+(?:\s[؀-ۿࣰ-ࣿ]+)*/g, m => '<bdi class="arabic">' + m + '</bdi>');
 
 /* Question bank. Arabic = quran.com text_qpc_hafs; full-ayah translations = Sheikh Abdullah Basmeih (quran.com 39), verbatim.
    ay: ayah segments; a segment {t:"..."} is the boxed target word. c = index(es) of the correct option. */
@@ -132,14 +133,14 @@ const Q = [
  bm:"Wahai orang-orang yang beriman! Bertaqwalah kepada Allah (dengan mengerjakan suruhanNya dan meninggalkan laranganNya); dan hendaklah tiap-tiap diri melihat dan memerhatikan apa yang ia telah sediakan (dari amal-amalnya) untuk hari esok (hari akhirat). Dan (sekali lagi diingatkan): Bertaqwalah kepada Allah, sesungguhnya Allah Amat Meliputi PengetahuanNya akan segala yang kamu kerjakan.",
  p:"Perkataan manakah dalam petikan ini yang membawa intonasi 'Lam' Amr?",
  o:[{ar:"وَلۡتَنظُرۡ"},{ar:"ٱتَّقُواْ"},{ar:"قَدَّمَتۡ"},{ar:"لِغَدٖ"}],c:[0],
- n:"وَلۡتَنظُرۡ = وَ + لۡ (Lam Amr) + تَنظُرۡ (fe'il mudhorie majzum, sukun pada ر): \"dan hendaklah tiap-tiap diri melihat dan memerhatikan\" (Basmeih). Pilihan lain salah: ٱتَّقُواْ juga suruhan (\"Bertaqwalah\"), tetapi ia fe'il amr yang sebenar, tanpa Lam; قَدَّمَتۡ ialah fe'il madhi (telah sediakan); لِ pada لِغَدٖ ialah harf jar di depan isim, bukan di depan fe'il mudhorie."},
+ n:"{{وَلۡتَنظُرۡ = وَ + لۡ + تَنظُرۡ}}, iaitu وَ, Lam Amr, dan fe'il mudhorie majzum (sukun pada ر): \"dan hendaklah tiap-tiap diri melihat dan memerhatikan\" (Basmeih). Pilihan lain salah: ٱتَّقُواْ juga suruhan (\"Bertaqwalah\"), tetapi ia fe'il amr yang sebenar, tanpa Lam; قَدَّمَتۡ ialah fe'il madhi (telah sediakan); لِ pada لِغَدٖ ialah harf jar di depan isim, bukan di depan fe'il mudhorie."},
 
 {id:4,r:"Surah al-Kahf, 18:110 (petikan)",
  ay:["… فَمَن كَانَ يَرۡجُواْ لِقَآءَ رَبِّهِۦ",{t:"فَلۡيَعۡمَلۡ"},"عَمَلٗا صَٰلِحٗا …"],
  bm:"Katakanlah (wahai Muhammad): \"Sesungguhnya aku hanyalah seorang manusia seperti kamu, diwahyukan kepadaku bahawa Tuhan kamu hanyalah Tuhan Yang Satu; Oleh itu, sesiapa yang percaya dan berharap akan pertemuan dengan Tuhannya, hendaklah ia mengerjakan amal yang soleh dan janganlah ia mempersekutukan sesiapapun dalam ibadatnya kepada Tuhannya\".",
  p:"Terjemahkan perkataan berkotak.",
  o:["hendaklah ia mengerjakan","supaya ia mengerjakan","janganlah ia mengerjakan","kerjakanlah (engkau)"],c:[0],
- n:"فَلۡيَعۡمَلۡ = فَ + لۡ (Lam Amr) + يَعۡمَلۡ: suruhan kepada pihak ketiga (dia), \"hendaklah ia mengerjakan amal yang soleh\" (Basmeih). Pilihan lain salah: \"supaya\" ialah makna 'Lam' Ta'lil; \"janganlah\" ialah larangan, seperti وَلَا يُشۡرِكۡ sejurus selepasnya; \"kerjakanlah (engkau)\" ialah fe'il amr ٱعۡمَلۡ untuk pihak kedua."},
+ n:"{{فَلۡيَعۡمَلۡ = فَ + لۡ + يَعۡمَلۡ}}: suruhan kepada pihak ketiga (dia), \"hendaklah ia mengerjakan amal yang soleh\" (Basmeih). Pilihan lain salah: \"supaya\" ialah makna 'Lam' Ta'lil; \"janganlah\" ialah larangan, seperti وَلَا يُشۡرِكۡ sejurus selepasnya; \"kerjakanlah (engkau)\" ialah fe'il amr ٱعۡمَلۡ untuk pihak kedua."},
 
 {id:5,r:"Surah Quraisy, 106:3",
  ay:[{t:"فَلۡيَعۡبُدُواْ"},"رَبَّ هَٰذَا ٱلۡبَيۡتِ ٣"],
@@ -160,10 +161,10 @@ const Q = [
  bm:"Hendaklah orang yang mampu memberi nafkah menurut kemampuannya; dan sesiapa yang di sempitkan rezekinya, maka hendaklah ia memberi nafkah dari apa yang diberikan Allah kepadanya (sekadar yang mampu); Allah tidak memberati seseorang melainkan (sekadar kemampuan) yang diberikan Allah kepadanya. (Orang-orang yang dalam kesempitan hendaklah ingat bahawa) Allah akan memberikan kesenangan sesudah berlakunya kesusahan.",
  p:"'Lam' Amr muncul dua kali dalam ayat ini: لِيُنفِقۡ dan فَلۡيُنفِقۡ. Mengapa baris Lam itu berbeza?",
  o:["Lam pada لِيُنفِقۡ tidak didahului وَ / فَ, maka kekal kasrah; pada فَلۡيُنفِقۡ ia didahului فَ, maka bertukar sukun","لِيُنفِقۡ ialah 'Lam' Ta'lil (supaya), manakala فَلۡيُنفِقۡ ialah 'Lam' Amr","Lam berbaris kasrah kerana fe'il itu untuk pihak pertama","Tiada sebab; baris Lam boleh dipilih sesuka hati"],c:[0],
- n:"Kedua-duanya 'Lam' Amr: al-Durrah mengi'rab لِيُنفِقۡ dan فَلۡيُنفِقۡ sebagai فعل مضارع مجزوم بلام الأمر (lihat sukun pada ق), maka terjemahannya \"Hendaklah … memberi nafkah\" (Basmeih). Asal baris 'Lam' Amr ialah kasrah (لِيُنفِقۡ). Apabila didahului وَ atau فَ, kasrah itu bertukar menjadi sukun: فَ + لِ ← فَلۡ. Pilihan \"'Lam' Ta'lil\" salah: 'Lam' Ta'lil menasabkan fe'il (لِيُنفِقَ); al-Durrah menyebut bacaan nasab itu sebagai qiraat syaz. Pilihan \"pihak pertama\" juga salah: يُـ ialah huruf mudhorie pihak ketiga (dia)."},
+ n:"Kedua-duanya 'Lam' Amr: al-Durrah mengi'rab لِيُنفِقۡ dan فَلۡيُنفِقۡ sebagai فعل مضارع مجزوم بلام الأمر (lihat sukun pada ق), maka terjemahannya \"Hendaklah … memberi nafkah\" (Basmeih). Asal baris 'Lam' Amr ialah kasrah (لِيُنفِقۡ). Apabila didahului وَ atau فَ, kasrah itu bertukar menjadi sukun: {{فَ + لِ ← فَلۡ}}. Pilihan \"'Lam' Ta'lil\" salah: 'Lam' Ta'lil menasabkan fe'il (لِيُنفِقَ); al-Durrah menyebut bacaan nasab itu sebagai qiraat syaz. Pilihan \"pihak pertama\" juga salah: يُـ ialah huruf mudhorie pihak ketiga (dia)."},
 
 {id:8,
- p:"Lengkapkan formula: فَ + لِ + يَعۡمَلُ ← ?",
+ p:"Lengkapkan formula (dibaca dari kanan ke kiri): {{فَ + لِ + يَعۡمَلُ ← ؟}}",
  o:[{ar:"فَلۡيَعۡمَلۡ"},{ar:"فَلِيَعۡمَلَ"},{ar:"فَلۡيَعۡمَلُ"},{ar:"فَٱعۡمَلۡ"}],c:[0],
  n:"Dua perubahan berlaku serentak: (1) kasrah Lam bertukar sukun kerana didahului فَ: فَلۡ; (2) fe'il mudhorie dijazamkan, maka dhommah di hujung menjadi sukun: يَعۡمَلۡ. Hasilnya فَلۡيَعۡمَلۡ (18:110). Pilihan lain salah: فَلِيَعۡمَلَ ialah bentuk 'Lam' Ta'lil (kasrah + nasab); فَلۡيَعۡمَلُ tidak dijazamkan; فَٱعۡمَلۡ ialah fe'il amr pihak kedua."},
 
@@ -172,7 +173,7 @@ const Q = [
  bm:"… maka hendaklah kamu menulis (hutang dan masa bayarannya) itu dan hendaklah seorang penulis di antara kamu menulisnya dengan adil (benar) …",
  p:"Apakah bentuk asal fe'il berkotak sebelum dimasuki وَ dan 'Lam' Amr?",
  o:[{ar:"يَكۡتُبُ"},{ar:"ٱكۡتُبۡ"},{ar:"كَتَبَ"},{ar:"يَكۡتُبُونَ"}],c:[0],
- n:"وَلۡيَكۡتُب = وَ + لۡ + يَكۡتُبۡ, daripada fe'il mudhorie يَكۡتُبُ (dia menulis): \"dan hendaklah seorang penulis di antara kamu menulisnya\" (Basmeih). Huruf ب di hujung bersukun kerana dijazamkan; tanda sukun itu tidak ditulis kerana ب itu diidghamkan ke dalam بَّ pada بَّيۡنَكُمۡ. Bandingkan فَٱكۡتُبُوهُ sebelumnya: itu fe'il amr sebenar (ٱكۡتُبُواْ), suruhan kepada \"kamu\", manakala وَلۡيَكۡتُب suruhan kepada pihak ketiga (seorang penulis)."},
+ n:"{{وَلۡيَكۡتُب = وَ + لۡ + يَكۡتُبۡ}}, daripada fe'il mudhorie يَكۡتُبُ (dia menulis): \"dan hendaklah seorang penulis di antara kamu menulisnya\" (Basmeih). Huruf ب di hujung bersukun kerana dijazamkan; tanda sukun itu tidak ditulis kerana ب itu diidghamkan ke dalam بَّ pada بَّيۡنَكُمۡ. Bandingkan فَٱكۡتُبُوهُ sebelumnya: itu fe'il amr sebenar (ٱكۡتُبُواْ), suruhan kepada \"kamu\", manakala وَلۡيَكۡتُب suruhan kepada pihak ketiga (seorang penulis)."},
 
 {id:10,r:"Surah al-'Ankabut, 29:12 (petikan)",
  ay:["… ٱتَّبِعُواْ سَبِيلَنَا",{t:"وَلۡنَحۡمِلۡ"},"خَطَٰيَٰكُمۡ …"],
@@ -207,7 +208,7 @@ const Q = [
  bm:"Dan janganlah orang-orang yang berharta serta lapang hidupnya dari kalangan kamu, bersumpah tidak mahu lagi memberi bantuan kepada kaum kerabat dan orang-orang miskin serta orang-orang yang berhijrah pada jalan Allah; dan (sebaliknya) hendaklah mereka memaafkan serta melupakan kesalahan orang-orang itu; tidakkah kamu suka supaya Allah mengampunkan dosa kamu? Dan (ingatlah) Allah Maha Pengampun lagi Maha Mengasihani.",
  p:"Pilih SEMUA perkataan yang membawa intonasi 'Lam' Amr (suruhan \"hendaklah\").",
  o:[{ar:"وَلۡيَعۡفُواْ"},{ar:"وَلۡيَصۡفَحُوٓاْ"},{ar:"وَلَا يَأۡتَلِ"},{ar:"يَغۡفِرَ"}],c:[0,1],
- n:"وَلۡيَعۡفُواْ dan وَلۡيَصۡفَحُوٓاْ = \"hendaklah mereka memaafkan serta melupakan kesalahan\" (Basmeih): وَ + لۡ + fe'il mudhorie dengan ن digugurkan. Pilihan lain salah: وَلَا يَأۡتَلِ juga majzum, tetapi oleh لَا النَّاهِيَة, maka intonasinya larangan: \"Dan janganlah … bersumpah\"; يَغۡفِرَ mansub selepas أَن: \"supaya Allah mengampunkan\". Satu ayat menghimpunkan larangan, suruhan dan harapan."},
+ n:"وَلۡيَعۡفُواْ dan وَلۡيَصۡفَحُوٓاْ = \"hendaklah mereka memaafkan serta melupakan kesalahan\" (Basmeih): وَ dan Lam Amr di depan fe'il mudhorie, dengan ن digugurkan. Pilihan lain salah: وَلَا يَأۡتَلِ juga majzum, tetapi oleh لَا النَّاهِيَة, maka intonasinya larangan: \"Dan janganlah … bersumpah\"; يَغۡفِرَ mansub selepas أَن: \"supaya Allah mengampunkan\". Satu ayat menghimpunkan larangan, suruhan dan harapan."},
 
 {id:15,
  p:"Mengapa penting menguasai intonasi 'Lam' Amr ketika membaca al-Quran?",
