@@ -47,6 +47,7 @@ button.alt{background:#fff;color:var(--teal-d);border:1px solid var(--teal)}
 .ayahtxt{font-size:1.75rem;line-height:2.3;background:var(--parchment);border:1px solid var(--gold-l);border-radius:10px;padding:10px 14px;margin-bottom:14px;text-align:right}
 .ayahtxt .tgt{border:2px solid var(--bad);border-radius:6px;padding:0 5px}
 .rtlf{unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.bmline{font-size:.92rem;font-style:italic;background:#fff;border-left:4px solid var(--gold);border-radius:6px;padding:8px 12px;margin:-6px 0 14px;color:var(--em)}.bmline b{font-style:normal;color:var(--teal-d)}.fb .bmline{margin:10px 0 0}
 footer{text-align:center;font-size:.85rem;color:var(--teal-d);margin-top:24px}
 </style>
 </head>
@@ -101,7 +102,7 @@ en:{title:"Intonation Quiz 2: 'Lam' of Command",badge:"Command & Prohibition · 
  multi:"You may choose more than one answer.",right:"Correct",wrong:"Incorrect",resTitle:"Your Results",again:"Try Again",
  submitting:"Submitting your result…",submitted:"Result submitted.",failed:"Submission failed. Please try again.",
  notConfigured:"Result not sent: Google Sheet link is not set yet.",retry:"Retry submit",pass:"Correct",fail:"Incorrect",qn:"Question",
- bmSum:"Show Sheikh Abdullah Basmeih's translation"},
+ bmSum:"Show Sheikh Abdullah Basmeih's translation",bmLbl:"Translation (Sheikh Abdullah Basmeih):"},
 ms:{title:"Kuiz Intonasi 2: 'Lam' Amr",badge:"Perintah & Larangan · Intonasi 2",
  intro:"Kuiz ini menguji 'Lam' Amr (لَامُ ٱلۡأَمۡرِ), iaitu suruhan melalui fe'il mudhorie: maknanya (\"Hendaklah …\"), kesannya pada fe'il mudhorie (jazm: sukun atau ن digugurkan), sebab Lam bertukar sukun selepas وَ / فَ, dan cara membezakannya daripada 'Lam' Ta'lil. Terdapat 15 soalan, kebanyakannya daripada ayat al-Quran. Masukkan nama dan kelas anda untuk bermula.",
  nameL:"Nama",classL:"Kelas",classPh:"cth. QLME 22",begin:"Mula Kuiz",required:"Sila isi nama dan kelas anda.",
@@ -109,7 +110,7 @@ ms:{title:"Kuiz Intonasi 2: 'Lam' Amr",badge:"Perintah & Larangan · Intonasi 2"
  multi:"Anda boleh memilih lebih daripada satu jawapan.",right:"Betul",wrong:"Salah",resTitle:"Keputusan Anda",again:"Cuba Lagi",
  submitting:"Sedang menghantar keputusan…",submitted:"Keputusan telah dihantar.",failed:"Penghantaran gagal. Sila cuba lagi.",
  notConfigured:"Keputusan belum dihantar: pautan Google Sheet belum ditetapkan.",retry:"Hantar semula",pass:"Betul",fail:"Salah",qn:"Soalan",
- bmSum:"Klik untuk melihat terjemahan Sheikh Abdullah Basmeih"}
+ bmSum:"Klik untuk melihat terjemahan Sheikh Abdullah Basmeih",bmLbl:"Terjemahan Sheikh Abdullah Basmeih:"}
 };
 const t = k => UI[QUIZ_LANGUAGE][k];
 const T = o => (typeof o === "string") ? o : o[QUIZ_LANGUAGE];
@@ -135,7 +136,7 @@ const Q = [
  o:[{ar:"وَلۡتَنظُرۡ"},{ar:"ٱتَّقُواْ"},{ar:"قَدَّمَتۡ"},{ar:"لِغَدٖ"}],c:[0],
  n:"{{وَلۡتَنظُرۡ = وَ + لۡ + تَنظُرۡ}}, iaitu وَ, Lam Amr, dan fe'il mudhorie majzum (sukun pada ر): \"dan hendaklah tiap-tiap diri melihat dan memerhatikan\" (Basmeih). Pilihan lain salah: ٱتَّقُواْ juga suruhan (\"Bertaqwalah\"), tetapi ia fe'il amr yang sebenar, tanpa Lam; قَدَّمَتۡ ialah fe'il madhi (telah sediakan); لِ pada لِغَدٖ ialah harf jar di depan isim, bukan di depan fe'il mudhorie."},
 
-{id:4,r:"Surah al-Kahf, 18:110 (petikan)",
+{id:4,r:"Surah al-Kahf, 18:110 (petikan)",bmAfter:true,
  ay:["… فَمَن كَانَ يَرۡجُواْ لِقَآءَ رَبِّهِۦ",{t:"فَلۡيَعۡمَلۡ"},"عَمَلٗا صَٰلِحٗا …"],
  bm:"Katakanlah (wahai Muhammad): \"Sesungguhnya aku hanyalah seorang manusia seperti kamu, diwahyukan kepadaku bahawa Tuhan kamu hanyalah Tuhan Yang Satu; Oleh itu, sesiapa yang percaya dan berharap akan pertemuan dengan Tuhannya, hendaklah ia mengerjakan amal yang soleh dan janganlah ia mempersekutukan sesiapapun dalam ibadatnya kepada Tuhannya\".",
  p:"Terjemahkan perkataan berkotak.",
@@ -182,7 +183,7 @@ const Q = [
  o:["Pihak pertama (kami)","Pihak ketiga (mereka)","Pihak kedua (kamu)","Pihak ketiga (dia)"],c:[0],
  n:"Huruf نَـ pada نَحۡمِلۡ ialah huruf mudhorie bagi \"kami\". Maka وَلۡنَحۡمِلۡ = \"dan biarlah kami menanggung\"; Basmeih: \"dan kami sedia menanggung kesalahan-kesalahan kamu\". Kebanyakan 'Lam' Amr dalam al-Quran untuk pihak ketiga (dia / mereka); untuk pihak pertama ia jarang ditemui, dan ayat ini antara contohnya. Ia ucapan orang-orang kafir, bersama fe'il amr ٱتَّبِعُواْ (\"Ikutlah\") kepada pihak kedua."},
 
-{id:11,r:"Surah al-Fath, 48:2 (petikan)",
+{id:11,r:"Surah al-Fath, 48:2 (petikan)",bmAfter:true,
  ay:[{t:"لِّيَغۡفِرَ"},"لَكَ ٱللَّهُ مَا تَقَدَّمَ مِن ذَنۢبِكَ وَمَا تَأَخَّرَ …"],
  bm:"Kemenangan yang dengan sebabnya Allah mengampunkan salah dan silapmu yang telah lalu dan yang terkemudian, dan menyempurnakan nikmatNya kepadamu, serta menambahkanmu hidayah ke jalan yang lurus (dalam mengembangkan Islam dan melaksanakan hukum-hukumnya).",
  p:"Adakah لِ pada perkataan berkotak 'Lam' Amr?",
@@ -238,6 +239,7 @@ function start(){
   cur = 0; res = []; status = ""; payload = null; show("quizScreen"); render();
 }
 
+function bmHTML(q){ return '<div class="bmline"><b>' + t("bmLbl") + '</b> ' + q.bm + '</div>'; }
 function ayahHTML(q){
   return '<div class="ayahtxt arabic" dir="rtl" id="ayah">' + q.ay.map(s => typeof s === "string" ? s : '<span class="tgt">' + s.t + '</span>').join(" ") + '</div>';
 }
@@ -247,7 +249,7 @@ function render(){
   $("prog").style.width = (cur / order.length * 100) + "%";
   $("pcount").textContent = t("qOf").replace("{n}", cur + 1).replace("{t}", order.length);
   $("qcard").innerHTML =
-    (q.r ? '<div class="ref">' + T(q.r) + '</div>' : '') + (q.ay ? ayahHTML(q) : '') +
+    (q.r ? '<div class="ref">' + T(q.r) + '</div>' : '') + (q.ay ? ayahHTML(q) : '') + (q.bm && !q.bmAfter ? bmHTML(q) : '') +
     '<div class="q">' + AR(T(q.p)) + '</div>' + (multi ? '<div class="hint">' + t("multi") + '</div>' : '') +
     '<div id="opts">' + opts.map(x => '<label class="opt" data-i="' + x.i + '"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="o" value="' + x.i + '"><span class="ot' + (x.o.ar ? ' arabic' + (x.o.na ? ' na' : '') : '') + '">' + (x.o.ar || AR(T(x.o))) + '</span></label>').join("") + '</div>' +
     '<div id="fb"></div><button id="chk" disabled>' + t("check") + '</button> <button id="nxt" class="hidden">' + (cur === order.length - 1 ? t("see") : t("next")) + '</button>';
@@ -305,7 +307,7 @@ function check(){
     if (q.c.includes(i)) l.classList.add(sel.includes(i) ? "ok" : "miss"); else if (sel.includes(i)) l.classList.add("bad");
   });
   const wbw = q.nowbw ? '<details class="wbw"><summary>Klik untuk melihat terjemahan perkataan demi perkataan</summary><div>' + q.a.filter(k => k[2]).map(k => '<span class="arabic" dir="rtl">' + k[0] + '</span> = ' + k[2]).join(' · ') + '</div></details>' : '';
-  $("fb").innerHTML = '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? t("right") : t("wrong")) + '</b><span>' + AR(T(q.n)) + '</span>' + wbw + (q.bm ? '<details class="wbw"><summary>' + t("bmSum") + '</summary><div>' + q.bm + '</div></details>' : '') + '</div>';
+  $("fb").innerHTML = '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? t("right") : t("wrong")) + '</b><span>' + AR(T(q.n)) + '</span>' + wbw + (q.bm && q.bmAfter ? bmHTML(q) : '') + '</div>';
   $("chk").classList.add("hidden"); $("nxt").classList.remove("hidden");
   if (cur === order.length - 1) finish();   // auto-submit the moment the last question is checked
 }
