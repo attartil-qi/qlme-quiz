@@ -96,7 +96,7 @@ const RESULTS_SHEET = {
 
 const UI = {
 en:{title:"Intonation Quiz 2: 'Lam' of Command",badge:"Command & Prohibition · Intonation 2",
- intro:"This quiz tests the 'Lam' of command (لَامُ ٱلۡأَمۡرِ): its meaning (\"let him …\"), its effect on the present-tense verb (jazm: sukun or a dropped ن), why the Lam changes to sukun after وَ / فَ, and how to tell it apart from the 'Lam' of purpose. There are 12 questions, most from Qur'anic verses. Enter your name and class to begin.",
+ intro:"This quiz tests the 'Lam' of command (لَامُ ٱلۡأَمۡرِ): its meaning (\"let him …\"), its effect on the present-tense verb (jazm: sukun or a dropped ن), why the Lam changes to sukun after وَ / فَ, and how to tell it apart from the 'Lam' of purpose. There are 10 questions, most from Qur'anic verses. Enter your name and class to begin.",
  nameL:"Name",classL:"Class",classPh:"e.g. QLME 22",begin:"Begin Quiz",required:"Please enter both your name and class.",
  qOf:"Question {n} of {t}",check:"Check Answer(s)",next:"Next Question →",see:"See Results →",
  multi:"You may choose more than one answer.",right:"Correct",wrong:"Incorrect",resTitle:"Your Results",again:"Try Again",
@@ -104,7 +104,7 @@ en:{title:"Intonation Quiz 2: 'Lam' of Command",badge:"Command & Prohibition · 
  notConfigured:"Result not sent: Google Sheet link is not set yet.",retry:"Retry submit",pass:"Correct",fail:"Incorrect",qn:"Question",
  bmSum:"Show Sheikh Abdullah Basmeih's translation",bmLbl:"Translation (Sheikh Abdullah Basmeih):"},
 ms:{title:"Kuiz Intonasi 2: 'Lam' Amr",badge:"Perintah & Larangan · Intonasi 2",
- intro:"Kuiz ini menguji 'Lam' Amr (لَامُ ٱلۡأَمۡرِ), iaitu suruhan melalui fe'il mudhorie: maknanya (\"Hendaklah …\"), kesannya pada fe'il mudhorie (jazm: sukun atau ن digugurkan), sebab Lam bertukar sukun selepas وَ / فَ, dan cara membezakannya daripada 'Lam' Ta'lil. Terdapat 12 soalan, kebanyakannya daripada ayat al-Quran. Masukkan nama dan kelas anda untuk bermula.",
+ intro:"Kuiz ini menguji 'Lam' Amr (لَامُ ٱلۡأَمۡرِ), iaitu suruhan melalui fe'il mudhorie: maknanya (\"Hendaklah …\"), kesannya pada fe'il mudhorie (jazm: sukun atau ن digugurkan), sebab Lam bertukar sukun selepas وَ / فَ, dan cara membezakannya daripada 'Lam' Ta'lil. Terdapat 10 soalan, kebanyakannya daripada ayat al-Quran. Masukkan nama dan kelas anda untuk bermula.",
  nameL:"Nama",classL:"Kelas",classPh:"cth. QLME 22",begin:"Mula Kuiz",required:"Sila isi nama dan kelas anda.",
  qOf:"Soalan {n} daripada {t}",check:"Semak Jawapan",next:"Soalan Seterusnya →",see:"Lihat Keputusan →",
  multi:"Anda boleh memilih lebih daripada satu jawapan.",right:"Betul",wrong:"Salah",resTitle:"Keputusan Anda",again:"Cuba Lagi",
@@ -143,57 +143,45 @@ const Q = [
  o:["Huruf ن di hujung digugurkan (asalnya يَعۡبُدُونَ)","Baris sukun pada huruf د","Baris fathah pada huruf د","Tiada tanda jazm kerana ia fe'il amr"],c:[0],
  n:"Fe'il ini untuk \"mereka\" (و jamak), asalnya يَعۡبُدُونَ. Apabila dijazamkan oleh Lam Amr, huruf ن di hujung digugurkan: فَلۡيَعۡبُدُواْ, \"Maka hendaklah mereka menyembah\" (Basmeih). Inilah tanda jazm kedua dalam nota: sukun ATAU ن digugurkan. Pilihan lain salah: huruf د tetap berbaris dhommah; fathah bukan tanda jazm; dan fe'il ini fe'il mudhorie majzum, bukan fe'il amr."},
 
-{id:5,r:"Surah al-Ma'idah, 5:47 (petikan)",
- ay:[["وَلۡيَحۡكُمۡ","dan hendaklah memutuskan",1],["أَهۡلُ","keluarga/pengikut",0],["ٱلۡإِنجِيلِ","Injil",0],["بِمَآ","dengan/menurut apa",0],["أَنزَلَ","menurunkan",0],["ٱللَّهُ","Allah",0],["فِيهِۚ","di dalamnya",0],"…"],
- bm:"Dan hendaklah Ahli Kitab Injil menghukum dengan apa yang telah diturunkan oleh Allah di dalamnya; …",
- p:"Apakah tanda jazm pada fe'il berkotak?",
- o:["Baris sukun pada huruf م (asalnya يَحۡكُمُ)","Huruf ن di hujung digugurkan","Baris fathah pada huruf م","Tiada perubahan pada baris hujung"],c:[0],
- n:"Asalnya يَحۡكُمُ (dhommah di hujung). Lam Amr menjazamkannya, maka baris hujungnya dimatikan: وَلۡيَحۡكُمۡ, \"Dan hendaklah Ahli Kitab Injil menghukum\" (Basmeih). Al-Durrah mengi'rabnya: اللام لام الأمر، (يحكم) فعل مضارع مجزوم بلام الأمر. Beliau juga menyebut bahawa pada qiraat yang membaca Lam dengan kasrah, Lam itu menjadi 'Lam' Ta'lil (\"supaya\") dan fe'ilnya mansub: satu baris mengubah intonasi ayat! Pilihan lain salah: pengguguran ن berlaku hanya pada fe'il yang berakhir dengan ن seperti يَعۡبُدُونَ; fathah ialah tanda nasab."},
-
-{id:6,r:"Surah al-Talaq, 65:7 (petikan)",
+{id:5,r:"Surah al-Talaq, 65:7 (petikan)",
  ay:[["لِيُنفِقۡ","agar memberi nafkah",1],["ذُو","orang yang mempunyai",0],["سَعَةٖ","keluasan/kemampuan",0],["مِّن","dari/menurut",0],["سَعَتِهِۦۖ","kemampuan",0],["وَمَن","dan barang siapa",0],["قُدِرَ","ditentukan/disempitkan",0],["عَلَيۡهِ","atasnya",0],["رِزۡقُهُۥ","rizkinya",0],["فَلۡيُنفِقۡ","maka hendaknya memberi nafkah",1],["مِمَّآ","dari apa (rizki)",0],["ءَاتَىٰهُ","memberi kepadanya",0],["ٱللَّهُۚ","Allah",0],"…"],
  bm:"Hendaklah orang yang mampu memberi nafkah menurut kemampuannya; dan sesiapa yang di sempitkan rezekinya, maka hendaklah ia memberi nafkah dari apa yang diberikan Allah kepadanya (sekadar yang mampu); …",
  p:"'Lam' Amr muncul dua kali dalam ayat ini: لِيُنفِقۡ dan فَلۡيُنفِقۡ. Mengapa baris Lam itu berbeza?",
  o:["Lam pada لِيُنفِقۡ tidak didahului وَ / فَ, maka kekal kasrah; pada فَلۡيُنفِقۡ ia didahului فَ, maka bertukar sukun","لِيُنفِقۡ ialah 'Lam' Ta'lil (supaya), manakala فَلۡيُنفِقۡ ialah 'Lam' Amr","Lam berbaris kasrah kerana fe'il itu untuk pihak pertama","Tiada sebab; baris Lam boleh dipilih sesuka hati"],c:[0],
  n:"Kedua-duanya 'Lam' Amr: al-Durrah mengi'rab لِيُنفِقۡ dan فَلۡيُنفِقۡ sebagai فعل مضارع مجزوم بلام الأمر (lihat sukun pada ق), maka terjemahannya \"Hendaklah … memberi nafkah\" (Basmeih). Asal baris 'Lam' Amr ialah kasrah (لِيُنفِقۡ). Apabila didahului وَ atau فَ, kasrah itu bertukar menjadi sukun: {{فَ + لِ ← فَلۡ}}. Pilihan \"'Lam' Ta'lil\" salah: 'Lam' Ta'lil menasabkan fe'il (لِيُنفِقَ); al-Durrah menyebut bacaan nasab itu sebagai qiraat syaz. Pilihan \"pihak pertama\" juga salah: يُـ ialah huruf mudhorie pihak ketiga (dia)."},
 
-{id:7,
- p:"Lengkapkan formula (dibaca dari kanan ke kiri): {{فَ + لِ + يَعۡمَلُ ← ؟}}",
- o:[{ar:"فَلۡيَعۡمَلۡ"},{ar:"فَلِيَعۡمَلَ"},{ar:"فَلۡيَعۡمَلُ"},{ar:"فَٱعۡمَلۡ"}],c:[0],
- n:"Dua perubahan berlaku serentak: (1) kasrah Lam bertukar sukun kerana didahului فَ: فَلۡ; (2) fe'il mudhorie dijazamkan, maka dhommah di hujung menjadi sukun: يَعۡمَلۡ. Hasilnya فَلۡيَعۡمَلۡ (18:110). Pilihan lain salah: فَلِيَعۡمَلَ ialah bentuk 'Lam' Ta'lil (kasrah + nasab); فَلۡيَعۡمَلُ tidak dijazamkan; فَٱعۡمَلۡ ialah fe'il amr pihak kedua."},
-
-{id:8,r:"Surah al-Baqarah, 2:282 (petikan)",
+{id:6,r:"Surah al-Baqarah, 2:282 (petikan)",
  ay:["…",["فَٱكۡتُبُوهُۚ","maka hendaklah kamu menuliskannya",0],["وَلۡيَكۡتُب","dan hendaklah menulis",1],["بَّيۡنَكُمۡ","diantara kamu",0],["كَاتِبُۢ","seorang penulis",0],["بِٱلۡعَدۡلِۚ","dengan adil",0],"…"],
  bm:"… maka hendaklah kamu menulis (hutang dan masa bayarannya) itu dan hendaklah seorang penulis di antara kamu menulisnya dengan adil (benar) …",
  p:"Apakah bentuk asal fe'il berkotak sebelum dimasuki وَ dan 'Lam' Amr?",
  o:[{ar:"يَكۡتُبُ"},{ar:"ٱكۡتُبۡ"},{ar:"كَتَبَ"},{ar:"يَكۡتُبُونَ"}],c:[0],
  n:"{{وَلۡيَكۡتُب = وَ + لۡ + يَكۡتُبۡ}}, daripada fe'il mudhorie يَكۡتُبُ (dia menulis): \"dan hendaklah seorang penulis di antara kamu menulisnya\" (Basmeih). Huruf ب di hujung bersukun kerana dijazamkan; tanda sukun itu tidak ditulis kerana ب itu diidghamkan ke dalam بَّ pada بَّيۡنَكُمۡ. Bandingkan فَٱكۡتُبُوهُ sebelumnya: itu fe'il amr sebenar (ٱكۡتُبُواْ), suruhan kepada \"kamu\", manakala وَلۡيَكۡتُب suruhan kepada pihak ketiga (seorang penulis)."},
 
-{id:9,r:"Surah al-'Ankabut, 29:12 (petikan)",
+{id:7,r:"Surah al-'Ankabut, 29:12 (petikan)",
  ay:["…",["ٱتَّبِعُواْ","ikutilah",0],["سَبِيلَنَا","jalan kami",0],["وَلۡنَحۡمِلۡ","dan kami akan membawa/memikul",1],["خَطَٰيَٰكُمۡ","kesalahan/dosa-dosamu",0],"…"],
  bm:"… \"Ikutlah jalan ugama kami, dan kami sedia menanggung kesalahan-kesalahan kamu (kalau kamu mengira perbuatan itu salah)\" …",
  p:"'Lam' Amr pada perkataan berkotak ditujukan kepada pihak mana?",
  o:["Pihak pertama (kami)","Pihak ketiga (mereka)","Pihak kedua (kamu)","Pihak ketiga (dia)"],c:[0],
  n:"Huruf نَـ pada نَحۡمِلۡ ialah huruf mudhorie bagi \"kami\". Maka وَلۡنَحۡمِلۡ = \"dan biarlah kami menanggung\"; Basmeih: \"dan kami sedia menanggung kesalahan-kesalahan kamu\". Kebanyakan 'Lam' Amr dalam al-Quran untuk pihak ketiga (dia / mereka); untuk pihak pertama ia jarang ditemui, dan ayat ini antara contohnya. Ia ucapan orang-orang kafir, bersama fe'il amr ٱتَّبِعُواْ (\"Ikutlah\") kepada pihak kedua."},
 
-{id:10,r:"Surah al-Fath, 48:2 (petikan)",
+{id:8,r:"Surah al-Fath, 48:2 (petikan)",
  ay:[["لِّيَغۡفِرَ","untuk memberi ampunan",1],["لَكَ","bagimu",0],["ٱللَّهُ","Allah",0],["مَا","apa yang",0],["تَقَدَّمَ","telah lalu",0],["مِن","dari",0],["ذَنۢبِكَ","dosa-dosamu",0],["وَمَا","dan apa yang",0],["تَأَخَّرَ","akan datang",0],"…"],
  bm:"Kemenangan yang dengan sebabnya Allah mengampunkan salah dan silapmu yang telah lalu dan yang terkemudian, …",
  p:"Adakah لِ pada perkataan berkotak 'Lam' Amr?",
  o:["Bukan: ia 'Lam' Ta'lil (supaya / kerana); fe'il selepasnya mansub (fathah pada ر)","Ya: ia 'Lam' Amr kerana berbaris kasrah dan tidak didahului وَ / فَ","Ya: ia 'Lam' Amr dan fe'il selepasnya majzum","Bukan: ia harf jar biasa di depan isim"],c:[0],
  n:"Lihat hujung fe'il: يَغۡفِرَ berbaris fathah, iaitu mansub, bukan majzum. Al-Durrah mengi'rabnya: مضارع منصوب بأن مضمرة بعد لام التعليل. Maka maknanya sebab / tujuan, bukan suruhan: \"dengan sebabnya Allah mengampunkan\" (Basmeih). Kasrah pada Lam sahaja tidak cukup untuk menentukan Lam Amr (bandingkan لِيُنفِقۡ, 65:7, yang majzum): lihat baris hujung fe'il. Pilihan \"harf jar\" juga salah: يَغۡفِرَ ialah fe'il, bukan isim."},
 
-{id:11,r:"Surah Ali 'Imran, 3:122 (petikan)",
+{id:9,r:"Surah Ali 'Imran, 3:122 (petikan)",
  ay:["…",["وَعَلَى","dan atas/kepada",0],["ٱللَّهِ","Allah",0],["فَلۡيَتَوَكَّلِ","maka hendaklah bertawakkal",1],["ٱلۡمُؤۡمِنُونَ ١٢٢","orang-orang mukmin",0]],
  bm:"… dan (jika sudah demikian) kepada Allah sahajalah hendaknya orang-orang yang beriman itu bertawakal.",
  p:"Fe'il selepas 'Lam' Amr sepatutnya bersukun. Mengapa huruf ل di hujung فَلۡيَتَوَكَّلِ berbaris kasrah?",
  o:["Untuk mengelakkan dua huruf mati bertemu (dengan ٱلۡ selepasnya); fe'il itu tetap majzum","Kerana Lam di sini ialah 'Lam' Ta'lil","Kerana fe'il itu majrur","Kerana fe'il itu fe'il amr"],c:[0],
  n:"Al-Durrah: (يتوكل) فعل مضارع مجزوم بلام الأمر، وحرك بالكسرة لالتقاء الساكنين, iaitu ia tetap majzum, dan diberi kasrah hanya kerana dua huruf mati bertemu: ل bersukun dan ل pada ٱلۡمُؤۡمِنُونَ. Maknanya tetap suruhan: \"kepada Allah sahajalah hendaknya orang-orang yang beriman itu bertawakal\" (Basmeih). Pilihan lain salah: 'Lam' Ta'lil menasabkan (fathah), bukan kasrah; fe'il tidak boleh majrur; dan fe'il ini masih fe'il mudhorie."},
 
-{id:12,
+{id:10,
  p:"Mengapa penting menguasai intonasi 'Lam' Amr ketika membaca al-Quran?",
  o:["Supaya kita 'mendengar' Allah menyuruh (\"hendaklah …\"), lalu hati bergerak bersama bacaan dan bersedia melaksanakannya","Supaya bacaan menjadi lebih merdu sahaja","Kerana 'Lam' Amr hanya terdapat dalam ayat-ayat hukum","Tidak penting, kerana makna ayat tetap sama tanpanya"],c:[0],
- n:"Allah menurunkan al-Quran \"untuk mereka memahami dengan teliti kandungan ayat-ayatnya\" (38:29). Bila kita tahu intonasi, kita \"mendengar\" sama ada Allah memerintah, melarang atau menjanjikan; inilah pintu tadabbur dan khusyuk dalam solat. Pilihan \"tidak penting\" salah: seperti dalam soalan tentang 5:47 dan 48:2, perubahan baris pada Lam dan hujung fe'il mengubah makna antara \"hendaklah\" dan \"supaya\"."}
+ n:"Allah menurunkan al-Quran \"untuk mereka memahami dengan teliti kandungan ayat-ayatnya\" (38:29). Bila kita tahu intonasi, kita \"mendengar\" sama ada Allah memerintah, melarang atau menjanjikan; inilah pintu tadabbur dan khusyuk dalam solat. Pilihan \"tidak penting\" salah: seperti dalam soalan tentang 65:7 dan 48:2, perubahan baris pada hujung fe'il mengubah makna antara \"hendaklah\" dan \"supaya\"."}
 ];
 
 const $ = id => document.getElementById(id);
