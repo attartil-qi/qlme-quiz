@@ -134,7 +134,7 @@ en:{title:"Lā Nāhiyah Quiz (Prohibition)",badge:"Nahu · Balaghah · Tafsir ·
  submitting:"Submitting your result…",submitted:"Result submitted.",failed:"Submission failed. Please try again.",
  notConfigured:"Result not sent: Google Sheet link is not set yet.",retry:"Retry submit",pass:"Correct",fail:"Incorrect",qn:"Question",
  bmLbl:"Translation (Sheikh Abdullah Basmeih):",mcq:"Multiple choice",refl:"Tadabbur & reflection",
- anchor:"Basis from the tafsir:",write:"Write your reflection (at least {m} characters):",chars:"{n} characters",
+ anchor:"Basis from the tafsir:",write:"Write your reflection:",chars:"{n} characters",
  sendRef:"Save Reflection",guide:"Tadabbur guide",saved:"Saved",refSum:"Reflections saved: {n} of {t}",
  disclaimer:"This tadabbur is a suggested reflection, not tafsir and not a fatwa.",mcqScore:"Multiple-choice score"},
 ms:{title:"Kuiz Lā Nāhiyah (Larangan)",badge:"Nahu · Balaghah · Tafsir · Tadabbur",
@@ -145,7 +145,7 @@ ms:{title:"Kuiz Lā Nāhiyah (Larangan)",badge:"Nahu · Balaghah · Tafsir · Ta
  submitting:"Sedang menghantar keputusan…",submitted:"Keputusan telah dihantar.",failed:"Penghantaran gagal. Sila cuba lagi.",
  notConfigured:"Keputusan belum dihantar: pautan Google Sheet belum ditetapkan.",retry:"Hantar semula",pass:"Betul",fail:"Salah",qn:"Soalan",
  bmLbl:"Terjemahan Sheikh Abdullah Basmeih:",mcq:"Aneka pilihan",refl:"Tadabbur & refleksi",
- anchor:"Asas daripada kitab tafsir:",write:"Tulis refleksi anda (sekurang-kurangnya {m} aksara):",chars:"{n} aksara",
+ anchor:"Asas daripada kitab tafsir:",write:"Tulis refleksi anda:",chars:"{n} aksara",
  sendRef:"Simpan Refleksi",guide:"Panduan tadabbur",saved:"Disimpan",refSum:"Refleksi disimpan: {n} daripada {t}",
  disclaimer:"Tadabbur ini ialah cadangan penghayatan, bukan tafsir dan bukan fatwa.",mcqScore:"Markah aneka pilihan"}
 };
@@ -208,19 +208,19 @@ const Q = [
  n:"<p>Huruf وَ ialah huruf 'ataf (penghubung) dan tidak menjazamkan apa-apa. Yang menjazamkan ialah لَا النَّاهِيَة. Asalnya تَقْرَبُونَ, salah satu al-af'al al-khamsah, maka tanda jazamnya ialah pengguguran nun, dan waw ialah fa'il.</p><p>Al-Da'as mengi'rab lafaz yang sama (وَلَا تَقْرَبُوا مَالَ الْيَتِيمِ, al-An'am 6:152) sebagai fi'il mudhari' majzum dengan pengguguran nun kerana didahului لَا النَّاهِيَة.</p>",
  s:L("23584/340","I'rab al-Qur'an (al-Da'as), 1/344")},
 
-{id:8, kind:"r", src:"A4126", min:40,
+{id:8, kind:"r", src:"A4126",
  a:"Al-Sa'di menjelaskan bahawa orang kafir saling berpesan supaya berpaling daripada al-Quran dan membuat bising ketika ia dibaca. Mereka sendiri mengakui bahawa mereka hanya boleh 'menang' jika manusia tidak mendengarnya; jika manusia mendengar dan memberi perhatian, kebenaranlah yang akan menang.",
  as:L("42/1695","Tafsir al-Sa'di, hlm. 748"),
  p:"Apakah \"bunyi bising\" dalam hidup anda hari ini (contohnya telefon, hiburan atau kesibukan) yang menghalang anda daripada mendengar dan memahami al-Quran? Nyatakan satu langkah praktikal yang akan anda ambil minggu ini.",
  g:["Kenal pasti gangguan yang paling kerap mengambil masa anda, kerana ia mungkin 'bising' zaman ini.","Tetapkan satu waktu tetap tanpa telefon, misalnya selepas Subuh, untuk mendengar atau membaca al-Quran bersama terjemahannya.","Dengar dengan niat untuk faham, bukan sekadar untuk menghabiskan bacaan."]},
 
-{id:9, kind:"r", src:"A2286", min:40,
+{id:9, kind:"r", src:"A2286",
  a:"Al-Sa'di menyatakan bahawa suruhan dan larangan Allah bukan untuk menyusahkan, malah menjadi santapan roh, ubat badan dan pelindung daripada mudarat. Beliau juga menyebut bahawa doa ini diperkenankan: Nabi ﷺ mengkhabarkan bahawa Allah berfirman, \"Aku telah lakukan.\"",
  as:L("42/195","Tafsir al-Sa'di, hlm. 120"),
  p:"Doa ini menggunakan bentuk larangan, tetapi diucapkan oleh hamba dengan rendah diri. Apakah \"beban\" dalam hidup anda sekarang yang ingin anda serahkan kepada Allah melalui doa ini, dan bagaimana anda akan mengamalkannya?",
  g:["Akui kelemahan diri di hadapan Allah; itulah semangat doa daripada yang rendah kepada Yang Maha Tinggi.","Amalkan doa ini, misalnya dengan membaca dua ayat terakhir surah al-Baqarah setiap malam.","Doa berjalan seiring dengan usaha: serahkan beban kepada Allah, dan teruskan langkah yang mampu anda lakukan."]},
 
-{id:10, kind:"r", src:"A1732", min:40,
+{id:10, kind:"r", src:"A1732",
  a:"Al-Sa'di menjelaskan bahawa larangan menghampiri zina merangkumi semua pendahuluan dan pendorongnya, kerana sesiapa yang berlegar di sekitar kawasan larangan hampir terjatuh ke dalamnya.",
  as:L("42/1012","Tafsir al-Sa'di, hlm. 457"),
  p:"Larangan \"jangan menghampiri\" mengajar kita membina pagar sebelum sampai kepada dosa. Kenal pasti satu \"jalan\" yang boleh mendekatkan seseorang kepada dosa (dalam pergaulan, pandangan atau media sosial), dan satu \"pagar\" yang anda mahu bina untuk diri sendiri.",
@@ -265,10 +265,10 @@ function render(){
   if (q.kind === "r"){
     $("qcard").innerHTML = head(q) + ayahHTML(q, true) + bmHTML(q) +
       '<div class="anchor"><b>' + t("anchor") + '</b> ' + AR(q.a) + '<div class="src">' + AR(q.as) + '</div></div>' +
-      '<div class="q">' + AR(q.p) + '</div><label class="f" for="refl">' + t("write").replace("{m}", q.min) + '</label>' +
-      '<textarea id="refl"></textarea><div class="count" id="cnt"></div>' +
+      '<div class="q">' + AR(q.p) + '</div><label class="f" for="refl">' + t("write") + '</label>' +
+      '<textarea id="refl"></textarea>' +
       '<div id="fb"></div><button id="chk" disabled>' + t("sendRef") + '</button> ' + nxt;
-    const upd = () => { const n = $("refl").value.trim().length; $("cnt").textContent = t("chars").replace("{n}", n); $("chk").disabled = n < q.min; };
+    const upd = () => { $("chk").disabled = !$("refl").value.trim(); };
     $("refl").oninput = upd; upd();
     $("chk").onclick = () => saveReflection(q);
   } else {
