@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuiz Lā Nāhiyah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'UthmanicHafs';src:local('KFGQPC Uthmanic Script HAFS'),local('KFGQPC Uthmanic Script HAFS Regular'),url('https://cdn.jsdelivr.net/gh/mustafa0x/qpc-fonts@f93bf5f3/various-woff2/UthmanicHafs1%20Ver09.woff2') format('woff2'),url('https://raw.githubusercontent.com/mustafa0x/qpc-fonts/f93bf5f3/various-woff2/UthmanicHafs1%20Ver09.woff2') format('woff2');font-display:swap}
+:root{--parchment:#faf5e6;--parchment2:#f2ead4;--teal:#1f7a72;--teal-d:#155c56;--gold:#b8912f;--gold-l:#e8d8a8;--em:#0d3b34;--ok:#2e7d46;--ok-bg:#e5f3e8;--bad:#a33636;--bad-bg:#fbe9e7;--card:#fffdf8}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Lora',Georgia,serif;color:var(--em);background:linear-gradient(180deg,var(--parchment),var(--parchment2));min-height:100vh;line-height:1.55}
+.arabic{font-family:'UthmanicHafs','Amiri',serif}.arabic.na{font-family:'Amiri','Noto Naskh Arabic',serif}
+bdi.arabic{font-size:1.25em}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+header.top{text-align:center;padding:10px 0 6px}
+.brand-logo{display:block;width:96px;height:96px;margin:0 auto 12px;border-radius:50%}
+body:has(#quizScreen:not(.hidden)) .brand-logo{display:none}
+h1{margin:4px 0;font-size:1.55rem;color:var(--em)}
+h3{margin:18px 0 6px;font-size:1.05rem;color:var(--teal-d)}
+.badge{display:inline-block;background:var(--gold-l);color:var(--em);border-radius:20px;padding:2px 14px;font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--gold-l);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 4px 14px rgba(13,59,52,.09)}
+.hidden{display:none!important}
+label.f{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],textarea{width:100%;padding:10px 12px;font:inherit;border:1px solid var(--gold);border-radius:8px;background:#fff;color:var(--em)}
+textarea{min-height:130px;resize:vertical;font-size:16px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 22px;background:var(--teal);color:#fff;font-weight:600;margin-top:14px}
+button:hover{background:var(--teal-d)}button:disabled{opacity:.45;cursor:not-allowed}
+button.alt{background:#fff;color:var(--teal-d);border:1px solid var(--teal)}
+.err{color:var(--bad);min-height:1.2em;margin-top:8px}
+.bar{height:8px;background:var(--gold-l);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.pc{font-size:.85rem;margin:6px 0 0;text-align:right}
+.ref{font-size:.9rem;color:var(--gold);font-weight:600;margin-bottom:4px}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:12px;padding:1px 10px;margin-left:6px;background:var(--gold-l);color:var(--em)}
+.q{font-size:1.08rem;font-weight:600;margin:6px 0 12px}
+.ayah{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:flex-start;background:var(--parchment);border:1px solid var(--gold-l);border-radius:10px;padding:12px;margin-bottom:14px}
+.tok{text-align:center;min-width:36px}.tok .ar{display:block;font-size:1.7rem;line-height:1.9}
+.tok .gl{display:block;font-size:.72rem;color:var(--teal-d);max-width:110px}
+.tok.boxed .ar{border:2px solid var(--bad);border-radius:6px;padding:0 6px}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--gold-l);background:#fff;border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.opt .ot{flex:1}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.opt.miss{border:2px dashed var(--ok);background:var(--ok-bg)}.opt.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.fb{margin-top:12px;padding:12px;border-radius:10px;font-size:.95rem}.fb.ok{background:var(--ok-bg);color:var(--ok)}.fb.bad{background:var(--bad-bg);color:var(--bad)}.fb.info{background:#fff;border:1px solid var(--gold-l);color:var(--em)}
+.fb b{display:block;margin-bottom:4px}.fb span,.fb p,.fb li{color:var(--em)}.fb p{margin:6px 0}.fb ul{margin:6px 0;padding-left:20px}
+.src{font-size:.82rem;color:var(--teal-d);margin-top:8px}.src a{color:var(--teal-d)}
+.bmline{font-size:.92rem;font-style:italic;background:#fff;border-left:4px solid var(--gold);border-radius:6px;padding:8px 12px;margin:-6px 0 14px;color:var(--em)}.bmline b{font-style:normal;color:var(--teal-d)}
+.anchor{background:#fff;border-left:4px solid var(--teal);border-radius:6px;padding:10px 12px;margin:0 0 14px;font-size:.93rem}.anchor b{color:var(--teal-d)}
+.count{font-size:.8rem;text-align:right;margin-top:4px}
+.note{font-size:.85rem;font-style:italic;margin-top:8px}
+.circle{width:150px;height:150px;border-radius:50%;border:8px solid var(--teal);margin:10px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff}
+.circle b{font-size:2rem}.rl{list-style:none;padding:0;margin:12px 0}.rl li{padding:8px 10px;border-bottom:1px solid var(--gold-l);display:flex;justify-content:space-between;gap:10px}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--bad);font-weight:600}.status{text-align:center;font-size:.9rem;min-height:1.3em}
+.land ol,.land ul{padding-left:22px;margin:6px 0}.land li{margin:4px 0}
+.land details{margin-top:10px}.land summary{cursor:pointer;font-weight:700;color:var(--teal-d)}
+footer{text-align:center;font-size:.85rem;color:var(--teal-d);margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img class="brand-logo" src="data:image/webp;base64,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" alt="AtTartil Quranic Institute">
+<h1 id="title"></h1><span class="badge" id="badge"></span><div class="arabic na" dir="rtl" style="font-size:1.7rem;margin-top:8px;color:var(--em)">لَا ٱلنَّاهِيَةُ</div>
+</header>
+
+<section id="landing" class="card land">
+<p id="intro"></p>
+<h3>Objektif pembelajaran</h3>
+<ol>
+<li>Mengenal pasti <bdi class="arabic na">لَا النَّاهِيَة</bdi> dan kesannya pada fi'il mudhari': jazam dengan sukun, pengguguran nun atau pengguguran huruf 'illah.</li>
+<li>Membezakan fungsi <bdi class="arabic na">وَ</bdi> dan <bdi class="arabic na">فَ</bdi> sebelum <bdi class="arabic na">لَا</bdi>, termasuk fa penghubung jawapan syarat.</li>
+<li>Menentukan tujuan larangan menurut konteks dan penuturnya: pengharaman, amaran dan nasihat, doa, atau usaha menghalang manusia daripada kebenaran.</li>
+<li>Menghubungkan setiap larangan dengan huraian kitab tafsir dan nahu yang muktabar, lalu menterjemahkannya kepada tadabbur dan amal.</li>
+</ol>
+<h3>Kepentingan mempelajari Lā Nāhiyah</h3>
+<ul>
+<li><b>Tidak semua bentuk larangan bermaksud haram.</b> Al-Syawkani menjelaskan bahawa makna asal larangan ialah pengharaman, tetapi ia juga digunakan untuk doa, bimbingan (irsyad), makruh dan lain-lain menurut petunjuk konteks. Tanpa ilmu ini, seseorang boleh tersalah memahami hukum. <span class="src">(<a href="https://shamela.ws/book/11437/327" target="_blank" rel="noopener">Irsyad al-Fuhul, 1/279</a>)</span></li>
+<li><b>Mengenal siapa yang berbicara.</b> Al-Quran merakam larangan daripada Allah, daripada malaikat, daripada orang kafir dan doa hamba. Ahli balaghah menerangkan bahawa larangan daripada pihak yang lebih rendah kepada Yang Maha Tinggi menjadi doa. <span class="src">(<a href="https://shamela.ws/book/17670/78" target="_blank" rel="noopener">'Abd al-'Aziz 'Atiq, 'Ilm al-Ma'ani, hlm. 84</a>)</span></li>
+<li><b>Larangan Allah ialah rahmat.</b> Al-Sa'di menegaskan bahawa suruhan dan larangan Allah bukan untuk menyusahkan, malah menjadi santapan roh, ubat badan dan pelindung daripada mudarat. Beliau juga menyebut bahawa setiap perkara yang dilarang sama ada mudarat semata-mata atau keburukannya lebih besar daripada kebaikannya. <span class="src">(<a href="https://shamela.ws/book/42/195" target="_blank" rel="noopener">Tafsir al-Sa'di, hlm. 120</a>; <a href="https://shamela.ws/book/42/77" target="_blank" rel="noopener">hlm. 61</a>)</span></li>
+<li><b>Pintu tadabbur.</b> Apabila kita tahu sama ada sesuatu ayat melarang, memberi amaran atau berdoa, hati turut bergerak bersama bacaan, dalam solat dan di luar solat.</li>
+</ul>
+<details><summary>Struktur kuiz dan sumber rujukan</summary>
+<p>Kuiz ini mengandungi 10 soalan: 7 soalan aneka pilihan (markah 7) dan 3 soalan tadabbur dan refleksi yang dijawab dengan ayat anda sendiri. Setiap ayat dipaparkan bersama terjemahan perkataan demi perkataan dan terjemahan Sheikh Abdullah Basmeih.</p>
+<ul>
+<li>Teks al-Quran: quran.com (Hafs). Terjemahan ayat: Sheikh Abdullah Muhammad Basmeih (quran.com). Terjemahan perkataan: terjemahan perkataan demi perkataan quran.com (bahasa Indonesia).</li>
+<li>Tafsir: al-Sa'di, <i>Taysir al-Karim al-Rahman</i>; al-Tabari, <i>Jami' al-Bayan</i>; al-Mahalli dan al-Suyuti, <i>Tafsir al-Jalalayn</i>.</li>
+<li>Nahu dan i'rab: Ibn Hisyam, <i>Mughni al-Labib</i>; <i>I'rab al-Qur'an</i> (al-Da'as dan rakan-rakan); al-Durrah, <i>Tafsir al-Qur'an al-Karim wa I'rabuh wa Bayanuh</i>.</li>
+<li>Balaghah dan usul: 'Abd al-'Aziz 'Atiq, <i>'Ilm al-Ma'ani</i>; al-Syawkani, <i>Irsyad al-Fuhul</i>.</li>
+</ul>
+<p class="note">Huraian tafsir diringkaskan dengan bahasa sendiri dan dirujuk kepada halaman kitab di Maktabah Syamilah. Tadabbur dan soalan refleksi ialah cadangan penghayatan, bukan tafsir dan bukan fatwa.</p>
+</details>
+<label class="f" id="nameL" for="name"></label><input type="text" id="name" autocomplete="name">
+<label class="f" id="clsL" for="cls"></label><input type="text" id="cls">
+<div class="err" id="err"></div>
+<button id="beginBtn"></button>
+</section>
+
+<section id="quizScreen" class="hidden">
+<div class="bar"><i id="prog"></i></div><p class="pc" id="pcount"></p>
+<div class="card" id="qcard"></div>
+</section>
+
+<section id="results" class="hidden card" style="text-align:center">
+<h2 id="resTitle"></h2>
+<div class="circle"><b id="pct"></b><span id="pts"></span></div>
+<p id="refSum"></p>
+<div class="status" id="status"></div>
+<button class="alt hidden" id="retrySub"></button>
+<ul class="rl" id="rlist" style="text-align:left"></ul>
+<button id="againBtn"></button>
+</section>
+
+<footer>AtTartilQI · Where Qur'anic Knowledge Transforms Lives</footer>
+</div>
+
+<script>
+const QUIZ_LANGUAGE = "ms";
+const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwgOZ19URzMO-lzBwWM9L2IgMwnNe7b-n5v5fil6tGX_LrZ3St3y6U8zmQtL57oQEhE/exec";
+/* Results go to the shared AtTartil results script, which keeps one Sheet per quiz
+   in Drive (ATTARTIL CLAUDE QUIZZES > folder below), creating it on first use. */
+const RESULTS_SHEET = {
+  quizId: "malay/nahu/kuiz-la-nahiyah",
+  folder: ["Malay", "Nahu", "Kuiz La Nahiyah"],
+  sheetTitle: "Results: Kuiz La Nahiyah"
+};
+
+const UI = {
+en:{title:"Lā Nāhiyah Quiz (Prohibition)",badge:"Nahu · Balaghah · Tafsir · Tadabbur",
+ intro:"This quiz covers لَا النَّاهِيَة, the 'Lā' of prohibition, through five Qur'anic passages: 41:26, 2:102, 6:150, 2:286 and 17:32. It has 7 multiple-choice questions and 3 tadabbur and reflection questions. Enter your name and class to begin.",
+ nameL:"Name",classL:"Class",classPh:"e.g. QLME 22",begin:"Begin Quiz",required:"Please enter both your name and class.",
+ qOf:"Question {n} of {t}",check:"Check Answer",next:"Next Question →",see:"See Results →",
+ right:"Correct",wrong:"Incorrect",resTitle:"Your Results",again:"Try Again",
+ submitting:"Submitting your result…",submitted:"Result submitted.",failed:"Submission failed. Please try again.",
+ notConfigured:"Result not sent: Google Sheet link is not set yet.",retry:"Retry submit",pass:"Correct",fail:"Incorrect",qn:"Question",
+ bmLbl:"Translation (Sheikh Abdullah Basmeih):",mcq:"Multiple choice",refl:"Tadabbur & reflection",
+ anchor:"Basis from the tafsir:",write:"Write your reflection (at least {m} characters):",chars:"{n} characters",
+ sendRef:"Save Reflection",guide:"Tadabbur guide",saved:"Saved",refSum:"Reflections saved: {n} of {t}",
+ disclaimer:"This tadabbur is a suggested reflection, not tafsir and not a fatwa.",mcqScore:"Multiple-choice score"},
+ms:{title:"Kuiz Lā Nāhiyah (Larangan)",badge:"Nahu · Balaghah · Tafsir · Tadabbur",
+ intro:"Kuiz ini menguji kefahaman tentang لَا النَّاهِيَة (Lā larangan) melalui lima petikan ayat: Fussilat 41:26, al-Baqarah 2:102, al-An'am 6:150, al-Baqarah 2:286 dan al-Isra' 17:32. Terdapat 7 soalan aneka pilihan dan 3 soalan tadabbur dan refleksi. Masukkan nama dan kelas anda untuk bermula.",
+ nameL:"Nama",classL:"Kelas",classPh:"cth. QLME 22",begin:"Mula Kuiz",required:"Sila isi nama dan kelas anda.",
+ qOf:"Soalan {n} daripada {t}",check:"Semak Jawapan",next:"Soalan Seterusnya →",see:"Lihat Keputusan →",
+ right:"Betul",wrong:"Salah",resTitle:"Keputusan Anda",again:"Cuba Lagi",
+ submitting:"Sedang menghantar keputusan…",submitted:"Keputusan telah dihantar.",failed:"Penghantaran gagal. Sila cuba lagi.",
+ notConfigured:"Keputusan belum dihantar: pautan Google Sheet belum ditetapkan.",retry:"Hantar semula",pass:"Betul",fail:"Salah",qn:"Soalan",
+ bmLbl:"Terjemahan Sheikh Abdullah Basmeih:",mcq:"Aneka pilihan",refl:"Tadabbur & refleksi",
+ anchor:"Asas daripada kitab tafsir:",write:"Tulis refleksi anda (sekurang-kurangnya {m} aksara):",chars:"{n} aksara",
+ sendRef:"Simpan Refleksi",guide:"Panduan tadabbur",saved:"Disimpan",refSum:"Refleksi disimpan: {n} daripada {t}",
+ disclaimer:"Tadabbur ini ialah cadangan penghayatan, bukan tafsir dan bukan fatwa.",mcqScore:"Markah aneka pilihan"}
+};
+const t = k => UI[QUIZ_LANGUAGE][k];
+const T = o => (typeof o === "string") ? o : o[QUIZ_LANGUAGE];
+
+/* Qur'anic data, fetched from quran.com api v4 (SHA-256 of this JSON verified after transfer):
+   AY = excerpt word lists [text_qpc_hafs, Indonesian word-by-word gloss]; "…" marks a cut.
+   BM = Sheikh Abdullah Basmeih (quran.com translation 39), verbatim, cut to the excerpt. */
+const QD = {"AY":{"A4126":[["وَقَالَ","dan berkata"],["ٱلَّذِينَ","orang-orang yang"],["كَفَرُواْ","kafir/ingkar"],["لَا","janganlah"],["تَسۡمَعُواْ","kamu mendengar"],["لِهَٰذَا","kepada ini"],["ٱلۡقُرۡءَانِ","Al Qur'an"],["وَٱلۡغَوۡاْ","dan buatlah keributan"],["فِيهِ","padanya"],["لَعَلَّكُمۡ","agar kalian"],["تَغۡلِبُونَ","kamu dapat mengalahkan"]],"A2102":["…",["وَمَا","dan tidak"],["يُعَلِّمَانِ","keduanya mengajarkan"],["مِنۡ","dari"],["أَحَدٍ","seseorang"],["حَتَّىٰ","sehingga"],["يَقُولَآ","berkata keduanya"],["إِنَّمَا","sesungguhnya hanyalah"],["نَحۡنُ","kami"],["فِتۡنَةٞ","cobaan"],["فَلَا","maka jangan"],["تَكۡفُرۡۖ","kamu kafir"],"…"],"A6150":["…",["فَإِن","maka jika"],["شَهِدُواْ","mereka mempersaksikan"],["فَلَا","maka janganlah"],["تَشۡهَدۡ","kamu menjadi saksi"],["مَعَهُمۡۚ","bersama mereka"],"…"],"A2286":["…",["رَبَّنَا","ya Tuhan kami"],["وَلَا","dan janganlah"],["تَحۡمِلۡ","Engkau bebankan"],["عَلَيۡنَآ","atas kami"],["إِصۡرٗا","yang berat"],["كَمَا","sebagaimana"],["حَمَلۡتَهُۥ","Engkau bebankannya"],["عَلَى","atas"],["ٱلَّذِينَ","orang-orang yang"],["مِن","dari"],["قَبۡلِنَاۚ","sebelum kami"],"…"],"A1732":[["وَلَا","dan janganlah"],["تَقۡرَبُواْ","kamu mendekati"],["ٱلزِّنَىٰٓۖ","zina"],["إِنَّهُۥ","sesungguhnya ia/zina"],["كَانَ","adalah"],["فَٰحِشَةٗ","perbuatan yang keji"],["وَسَآءَ","dan sangat buruk"],["سَبِيلٗا","jalan"]]},"BM":{"A4126":"Dan orang-orang yang kafir berkata: \"Janganlah kamu mendengar Al-Quran ini dan tentanglah dia (dengan nyayian-nyanyian dan jeritan-jeritan riuh rendah serta tepuk sorak), supaya kamu berjaya (mengganggu bacaan atau menenggelamkan suara pembacanya)!\"","A2102":"… sedang mereka berdua tidak mengajar seseorang pun melainkan setelah mereka menasihatinya dengan berkata: \"Sesungguhnya kami ini hanyalah cubaan (untuk menguji imanmu), oleh itu janganlah engkau menjadi kafir (dengan mempelajarinya)\" …","A6150":"… Kemudian jika mereka (tergamak) menjadi saksi (secara dusta), maka janganlah engkau turut sama membenarkan mereka mereka; …","A2286":"… Wahai Tuhan kami ! Janganlah Engkau bebankan kepada kami bebanan yang berat sebagaimana yang telah Engkau bebankan kepada orang-orang yang terdahulu daripada kami. …","A1732":"Dan janganlah kamu menghampiri zina, sesungguhnya zina itu adalah satu perbuatan yang keji dan satu jalan yang jahat (yang membawa kerosakan)."}};
+const AY = QD.AY, BM = QD.BM;
+const REFS = {A4126:"Surah Fussilat 41:26",A2102:"Surah al-Baqarah 2:102",A6150:"Surah al-An'am 6:150",A2286:"Surah al-Baqarah 2:286",A1732:"Surah al-Isra' 17:32"};
+/* [[A4126:4]] = one word of an excerpt; [[A2102:7-11]] = a run of words. */
+const W = s => s.replace(/\[\[(A\d+):(\d+)(?:-(\d+))?\]\]/g, (m,k,a,b) => '{{' + AY[k].slice(+a, (b ? +b : +a) + 1).map(w => w[0]).join(" ") + '}}');
+const AR = s => W(s).replace(/\{\{(.*?)\}\}/g, (m,x) => '<bdi class="arabic" dir="rtl">' + x + '</bdi>').replace(/(<bdi[\s\S]*?<\/bdi>)|([؀-ۿࣰ-ࣿ]+(?:\s[؀-ۿࣰ-ࣿ]+)*)/g, (m,b,a) => b ? b : '<bdi class="arabic na">' + a + '</bdi>');
+const L = (href, txt) => '<a href="https://shamela.ws/book/' + href + '" target="_blank" rel="noopener">' + txt + '</a>';
+
+/* Question bank. MCQ: c = index of correct option (written first; options are shuffled).
+   Reflection (kind:"r"): free text, saved to the results Sheet, not scored. */
+const Q = [
+{id:1, src:"A4126", box:[4],
+ p:"Perhatikan kalimah berkotak [[A4126:4]]. Apakah tanda jazam fi'il mudhari' ini selepas لَا النَّاهِيَة?",
+ o:["حَذْفُ النُّونِ — pengguguran huruf nun","السُّكُونُ — baris mati (sukun)","حَذْفُ حَرْفِ الْعِلَّةِ — pengguguran huruf 'illah","الْفَتْحَةُ — baris atas"],c:[0],
+ n:"<p>Asalnya تَسْمَعُونَ: fi'il mudhari' marfu' dengan sabitnya nun, kerana ia salah satu al-af'al al-khamsah. Apabila didahului لَا النَّاهِيَة, ia dijazamkan dengan menggugurkan nun, lalu menjadi [[A4126:4]]. Alif selepas waw ialah alif fariqah (tidak dibaca).</p><p>Pilihan lain: sukun ialah tanda jazam bagi fi'il yang berakhir dengan huruf sahih tanpa nun, seperti لَا تَكْفُرْ; pengguguran huruf 'illah bagi fi'il yang berakhir dengan huruf 'illah, seperti لَا تَخْشَ. Fathah pula tanda nasab, bukan jazam.</p>",
+ s:"I'rab yang sama bagi لا تقتلوا dan لا تقربوا (\"مجزوم بحذف النون لسبقه بلا الناهية\"): " + L("23584/340","I'rab al-Qur'an (al-Da'as), 1/344")},
+
+{id:2, src:"A4126", box:[3],
+ p:"Siapakah yang mengucapkan larangan [[A4126:3-4]] dalam ayat ini, dan apakah tujuannya?",
+ o:["Orang-orang kafir (musyrikin Quraisy): untuk menghalang manusia daripada mendengar dan menerima al-Quran","Allah: melarang orang beriman mendengar al-Quran secara lalai","Para nabi: menasihati umat supaya tidak mendengar ahli sihir","Orang beriman: mengingatkan satu sama lain supaya diam ketika al-Quran dibaca"],c:[0],
+ n:"<p>Al-Tabari menjelaskan bahawa yang berkata ialah musyrikin Quraisy kepada para pengikut mereka: jangan dengar pembaca al-Quran, jangan beri perhatian dan jangan ikut isinya. Arahan [[A4126:7]] bermaksud membuat bising dengan kata-kata batil supaya bacaan itu tidak didengar dan tidak difahami.</p><p>Al-Sa'di menambah bahawa ucapan ini ialah pengakuan musuh sendiri: mereka hanya mengharapkan kemenangan jika manusia berpaling daripada al-Quran. Maksudnya, jika al-Quran didengar dengan teliti, kebenaranlah yang akan menang.</p><p>Balaghah: النَّهْيُ لِلصَّدِّ عَنِ الْحَقِّ, iaitu larangan untuk menghalang manusia daripada kebenaran. Ini ucapan orang kafir yang dirakam oleh Allah, bukan larangan Allah kepada manusia.</p>",
+ s:L("7798/13815","Tafsir al-Tabari (ed. al-Turki), 20/417") + "; " + L("42/1695","Tafsir al-Sa'di, hlm. 748")},
+
+{id:3, src:"A2102", box:[11],
+ p:"Harut dan Marut berkata: [[A2102:7-11]]. Apakah tujuan larangan ini?",
+ o:["Amaran dan nasihat (التَّحْذِيرُ وَالنُّصْحُ)","Doa kepada Allah (الدُّعَاءُ)","Ejekan dan penghinaan (التَّحْقِيرُ)","Permintaan kepada rakan yang setaraf (الِالْتِمَاسُ)"],c:[0],
+ n:"<p>Al-Sa'di menerangkan bahawa kedua-dua malaikat itu tidak mengajar sesiapa kecuali selepas menasihatinya: jangan mempelajari sihir kerana ia kufur. Mereka menerangkan kedudukan sihir, dan pengajaran mereka ialah ujian daripada Allah yang disertai nasihat, supaya tiada sesiapa mempunyai hujah. Maka larangan ini ialah amaran dan nasihat.</p><p>Huruf fa pada [[A2102:10]] menghubungkan pengakuan \"kami hanyalah ujian\" dengan larangan yang menyusulinya, manakala [[A2102:7]] memberi makna pembatasan (الْحَصْرُ). Fi'il [[A2102:11]] majzum dengan sukun.</p><p>Al-Sa'di juga menyatakan bahawa sihir ialah mudarat semata-mata, tanpa manfaat agama atau dunia.</p>",
+ s:L("42/77","Tafsir al-Sa'di, hlm. 61")},
+
+{id:4, src:"A6150", box:[3],
+ p:"Apakah fungsi huruf فَـ pada [[A6150:3-5]]?",
+ o:["فَاءٌ رَابِطَةٌ لِجَوَابِ الشَّرْطِ — fa penghubung jawapan syarat","حَرْفُ جَرٍّ — huruf jar","Huruf jazam yang menjazamkan تَشْهَدْ","فَاءُ السَّبَبِيَّةِ — fa sebab yang menasabkan fi'il"],c:[0],
+ n:"<p>Huruf إِنْ dalam [[A6150:1]] ialah huruf syarat yang menjazamkan, dan [[A6150:2]] ialah fi'il syarat. Jumlah [[A6150:3-5]] berada pada kedudukan jazam sebagai jawapan syarat, dan fa di situ ialah fa penghubung jawapan syarat.</p><p>Ibn Hisyam menjelaskan bahawa fa wajib menghubungkan jawapan syarat apabila fi'il jawapan itu berbentuk insya' (suruhan atau larangan), dan beliau membawa ayat ini sebagai contoh. Yang menjazamkan تَشْهَدْ ialah لَا النَّاهِيَة, bukan fa.</p><p>Tafsir: menurut al-Sa'di, Allah melarang Nabi ﷺ dan pengikutnya daripada turut bersaksi bersama golongan yang mengharamkan apa yang Allah halalkan, kerana tiada yang sanggup bersaksi sedemikian kecuali pendusta.</p>",
+ s:L("6972/205","Mughni al-Labib, hlm. 217") + "; " + L("23584/339","I'rab al-Qur'an (al-Da'as), 1/343") + "; " + L("30271/1836","al-Durrah, 3/426") + "; " + L("42/531","Tafsir al-Sa'di, hlm. 279")},
+
+{id:5, src:"A2286", box:[2],
+ p:"Dalam [[A2286:1-5]], mengapakah لَا di sini difahami sebagai doa (لَا الدُّعَائِيَّة) dan bukan larangan?",
+ o:["Kerana ia permohonan hamba kepada Allah, daripada yang lebih rendah kepada Yang Maha Tinggi, dengan rendah diri","Kerana لَا di sini ialah لَا النَّافِيَة yang tidak menjazamkan fi'il","Kerana Allah melarang hamba-Nya daripada memikul beban","Kerana ia permintaan antara dua pihak yang setaraf (iltimas)"],c:[0],
+ n:"<p>'Abd al-'Aziz 'Atiq menjelaskan bahawa bentuk larangan boleh keluar daripada makna asalnya kepada makna lain menurut konteks. Antaranya ialah doa, apabila ia datang daripada pihak yang lebih rendah kepada pihak yang jauh lebih tinggi kedudukannya, dan beliau membawa ayat ini sebagai contoh. Al-Syawkani juga menyebut larangan yang bermaksud doa, seperti رَبَّنَا لَا تُزِغْ قُلُوبَنَا.</p><p>Dari sudut nahu, bentuknya kekal sama: [[A2286:3]] tetap majzum dengan sukun. Yang berubah ialah tujuannya. Hamba tidak melarang Allah, tetapi memohon dengan penuh rendah diri.</p><p>Al-Sa'di menafsirkan [[A2286:5]] sebagai tugasan yang berat, dan menyatakan bahawa Allah telah meringankan umat ini.</p>",
+ s:L("17670/78","'Atiq, 'Ilm al-Ma'ani, hlm. 84") + "; " + L("11437/327","Irsyad al-Fuhul, 1/279") + "; " + L("42/195","Tafsir al-Sa'di, hlm. 120")},
+
+{id:6, src:"A1732", box:[1],
+ p:"Mengapakah Allah berfirman [[A1732:0-2]] (jangan menghampiri), dan bukan sekadar \"jangan berzina\"?",
+ o:["Larangan menghampiri lebih tegas: ia merangkumi zina serta semua pendahuluan dan pendorongnya","Kerana zina hanya makruh, maka cukup dilarang daripada menghampirinya","Kerana تَقْرَبُوا di sini bermaksud \"jangan bercakap tentang\" zina","Tiada beza makna; ia hanya variasi gaya bahasa"],c:[0],
+ n:"<p>Al-Sa'di berkata: <bdi class=\"arabic na\">وَالنَّهْيُ عَنْ قُرْبَانِهِ أَبْلَغُ مِنَ النَّهْيِ عَنْ مُجَرَّدِ فِعْلِهِ</bdi>, iaitu larangan menghampirinya lebih tegas daripada larangan melakukannya semata-mata, kerana ia merangkumi semua pendahuluan dan pendorongnya. Sesiapa yang berlegar di sekitar kawasan larangan hampir terjatuh ke dalamnya. Tafsir al-Jalalayn juga menyatakan lafaz ini lebih tegas daripada \"jangan melakukannya\".</p><p>Al-Sa'di menghuraikan [[A1732:5]] sebagai dosa yang dipandang keji oleh syarak, akal dan fitrah. Larangan ini membawa hukum haram (النَّهْيُ لِلتَّحْرِيمِ).</p>",
+ s:L("42/1012","Tafsir al-Sa'di, hlm. 457") + "; " + L("12876/2401","Tafsir al-Jalalayn, hlm. 369")},
+
+{id:7, src:"A1732", box:[0],
+ p:"Dalam [[A1732:0-1]], apakah yang menjazamkan fi'il [[A1732:1]], dan apakah tanda jazamnya?",
+ o:["لَا النَّاهِيَة; tanda jazam: pengguguran nun","Huruf وَ; tanda jazam: sukun","لَا النَّاهِيَة; tanda jazam: sukun","Tiada; fi'il ini marfu' kerana bersambung dengan waw jamaah"],c:[0],
+ n:"<p>Huruf وَ ialah huruf 'ataf (penghubung) dan tidak menjazamkan apa-apa. Yang menjazamkan ialah لَا النَّاهِيَة. Asalnya تَقْرَبُونَ, salah satu al-af'al al-khamsah, maka tanda jazamnya ialah pengguguran nun, dan waw ialah fa'il.</p><p>Al-Da'as mengi'rab lafaz yang sama (وَلَا تَقْرَبُوا مَالَ الْيَتِيمِ, al-An'am 6:152) sebagai fi'il mudhari' majzum dengan pengguguran nun kerana didahului لَا النَّاهِيَة.</p>",
+ s:L("23584/340","I'rab al-Qur'an (al-Da'as), 1/344")},
+
+{id:8, kind:"r", src:"A4126", min:40,
+ a:"Al-Sa'di menjelaskan bahawa orang kafir saling berpesan supaya berpaling daripada al-Quran dan membuat bising ketika ia dibaca. Mereka sendiri mengakui bahawa mereka hanya boleh 'menang' jika manusia tidak mendengarnya; jika manusia mendengar dan memberi perhatian, kebenaranlah yang akan menang.",
+ as:L("42/1695","Tafsir al-Sa'di, hlm. 748"),
+ p:"Apakah \"bunyi bising\" dalam hidup anda hari ini (contohnya telefon, hiburan atau kesibukan) yang menghalang anda daripada mendengar dan memahami al-Quran? Nyatakan satu langkah praktikal yang akan anda ambil minggu ini.",
+ g:["Kenal pasti gangguan yang paling kerap mengambil masa anda, kerana ia mungkin 'bising' zaman ini.","Tetapkan satu waktu tetap tanpa telefon, misalnya selepas Subuh, untuk mendengar atau membaca al-Quran bersama terjemahannya.","Dengar dengan niat untuk faham, bukan sekadar untuk menghabiskan bacaan."]},
+
+{id:9, kind:"r", src:"A2286", min:40,
+ a:"Al-Sa'di menyatakan bahawa suruhan dan larangan Allah bukan untuk menyusahkan, malah menjadi santapan roh, ubat badan dan pelindung daripada mudarat. Beliau juga menyebut bahawa doa ini diperkenankan: Nabi ﷺ mengkhabarkan bahawa Allah berfirman, \"Aku telah lakukan.\"",
+ as:L("42/195","Tafsir al-Sa'di, hlm. 120"),
+ p:"Doa ini menggunakan bentuk larangan, tetapi diucapkan oleh hamba dengan rendah diri. Apakah \"beban\" dalam hidup anda sekarang yang ingin anda serahkan kepada Allah melalui doa ini, dan bagaimana anda akan mengamalkannya?",
+ g:["Akui kelemahan diri di hadapan Allah; itulah semangat doa daripada yang rendah kepada Yang Maha Tinggi.","Amalkan doa ini, misalnya dengan membaca dua ayat terakhir surah al-Baqarah setiap malam.","Doa berjalan seiring dengan usaha: serahkan beban kepada Allah, dan teruskan langkah yang mampu anda lakukan."]},
+
+{id:10, kind:"r", src:"A1732", min:40,
+ a:"Al-Sa'di menjelaskan bahawa larangan menghampiri zina merangkumi semua pendahuluan dan pendorongnya, kerana sesiapa yang berlegar di sekitar kawasan larangan hampir terjatuh ke dalamnya.",
+ as:L("42/1012","Tafsir al-Sa'di, hlm. 457"),
+ p:"Larangan \"jangan menghampiri\" mengajar kita membina pagar sebelum sampai kepada dosa. Kenal pasti satu \"jalan\" yang boleh mendekatkan seseorang kepada dosa (dalam pergaulan, pandangan atau media sosial), dan satu \"pagar\" yang anda mahu bina untuk diri sendiri.",
+ g:["Dosa besar biasanya bermula dengan langkah kecil: pandangan, perbualan atau tontonan.","Pagar yang baik bersifat khusus dan boleh diukur, misalnya menapis akaun yang diikuti atau mengehadkan perbualan peribadi.","Persoalan utama: adakah saya hanya mengelak dosa besar, tetapi masih membiarkan diri mendekati jalan yang membawa kepadanya?"]}
+];
+
+const $ = id => document.getElementById(id);
+let order = [], cur = 0, res = [], status = "", payload = null;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function show(id){ ["landing","quizScreen","results"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function init(){
+  document.documentElement.lang = QUIZ_LANGUAGE;
+  document.title = t("title"); $("title").textContent = t("title"); $("badge").textContent = t("badge");
+  $("intro").innerHTML = AR(t("intro")); $("nameL").textContent = t("nameL"); $("clsL").textContent = t("classL");
+  $("cls").placeholder = t("classPh"); $("beginBtn").textContent = t("begin"); $("resTitle").textContent = t("resTitle");
+  $("againBtn").textContent = t("again"); $("retrySub").textContent = t("retry");
+  $("beginBtn").onclick = start; $("againBtn").onclick = start; $("retrySub").onclick = submit;
+}
+
+function start(){
+  const n = $("name").value.trim(), c = $("cls").value.trim();
+  if (!n || !c){ $("err").textContent = t("required"); show("landing"); return; }
+  $("err").textContent = "";
+  const mcq = shuffle(Q.filter(q => q.kind !== "r")), refl = Q.filter(q => q.kind === "r");
+  order = mcq.concat(refl).map(q => ({q, opts: q.kind === "r" ? [] : shuffle(q.o.map((o,i) => ({o,i})))}));
+  cur = 0; res = []; status = ""; payload = null; show("quizScreen"); render();
+}
+
+function ayahHTML(q, revealed){
+  return '<div class="ayah" dir="rtl" id="ayah">' + AY[q.src].map((k,i) => k === "…" ? '<div class="tok"><span class="ar arabic">…</span></div>' :
+    '<div class="tok' + ((q.box || []).includes(i) ? ' boxed' : '') + '"><span class="ar arabic">' + k[0] + '</span><span class="gl">' + (!revealed && (q.box || []).includes(i) ? '?' : k[1]) + '</span></div>').join("") + '</div>';
+}
+const bmHTML = q => '<div class="bmline"><b>' + t("bmLbl") + '</b> ' + BM[q.src] + '</div>';
+const head = q => '<div class="ref">' + REFS[q.src] + '<span class="tag">' + (q.kind === "r" ? t("refl") : t("mcq")) + '</span></div>';
+
+function render(){
+  const {q, opts} = order[cur], last = cur === order.length - 1;
+  $("prog").style.width = (cur / order.length * 100) + "%";
+  $("pcount").textContent = t("qOf").replace("{n}", cur + 1).replace("{t}", order.length);
+  const nxt = '<button id="nxt" class="hidden">' + (last ? t("see") : t("next")) + '</button>';
+  if (q.kind === "r"){
+    $("qcard").innerHTML = head(q) + ayahHTML(q, true) + bmHTML(q) +
+      '<div class="anchor"><b>' + t("anchor") + '</b> ' + AR(q.a) + '<div class="src">' + AR(q.as) + '</div></div>' +
+      '<div class="q">' + AR(q.p) + '</div><label class="f" for="refl">' + t("write").replace("{m}", q.min) + '</label>' +
+      '<textarea id="refl"></textarea><div class="count" id="cnt"></div>' +
+      '<div id="fb"></div><button id="chk" disabled>' + t("sendRef") + '</button> ' + nxt;
+    const upd = () => { const n = $("refl").value.trim().length; $("cnt").textContent = t("chars").replace("{n}", n); $("chk").disabled = n < q.min; };
+    $("refl").oninput = upd; upd();
+    $("chk").onclick = () => saveReflection(q);
+  } else {
+    $("qcard").innerHTML = head(q) + ayahHTML(q, false) + bmHTML(q) +
+      '<div class="q">' + AR(q.p) + '</div>' +
+      '<div id="opts">' + opts.map(x => '<label class="opt" data-i="' + x.i + '"><input type="radio" name="o" value="' + x.i + '"><span class="ot">' + AR(T(x.o)) + '</span></label>').join("") + '</div>' +
+      '<div id="fb"></div><button id="chk" disabled>' + t("check") + '</button> ' + nxt;
+    document.querySelectorAll("input[name=o]").forEach(i => i.onchange = () => $("chk").disabled = !document.querySelector("input[name=o]:checked"));
+    $("chk").onclick = check;
+  }
+  $("nxt").onclick = () => { if (last) showResults(); else { cur++; render(); } };
+}
+
+function afterAnswer(){
+  $("chk").classList.add("hidden"); $("nxt").classList.remove("hidden");
+  if (cur === order.length - 1) finish();   // auto-submit the moment the last question is checked
+}
+function check(){
+  const {q} = order[cur];
+  const sel = +document.querySelector("input[name=o]:checked").value, ok = q.c.includes(sel);
+  res.push({id: q.id, ok});
+  document.querySelectorAll(".opt").forEach(l => {
+    const i = +l.dataset.i; l.querySelector("input").disabled = true;
+    if (q.c.includes(i)) l.classList.add(i === sel ? "ok" : "miss"); else if (i === sel) l.classList.add("bad");
+  });
+  $("ayah").outerHTML = ayahHTML(q, true);
+  $("fb").innerHTML = '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? t("right") : t("wrong")) + '</b>' + AR(q.n) + '<div class="src">' + AR(q.s) + '</div></div>';
+  afterAnswer();
+}
+function saveReflection(q){
+  const txt = $("refl").value.trim();
+  $("refl").readOnly = true;
+  res.push({id: q.id, refl: true, text: txt});
+  $("fb").innerHTML = '<div class="fb info"><b>' + t("guide") + '</b><ul>' + q.g.map(x => '<li>' + AR(x) + '</li>').join("") + '</ul><p class="note">' + t("disclaimer") + '</p></div>';
+  afterAnswer();
+}
+
+function finish(){
+  const mc = res.filter(r => !r.refl), rf = res.filter(r => r.refl).sort((a,b) => a.id - b.id);
+  const score = mc.filter(r => r.ok).length, max = mc.length;
+  const details = mc.slice().sort((a,b) => a.id - b.id).map(r => "Q" + r.id + " (" + (r.ok ? 1 : 0) + "/1)").join("; ") + "; Refleksi " + rf.length + "/" + Q.filter(q => q.kind === "r").length;
+  payload = {name: $("name").value.trim(), className: $("cls").value.trim(), level: "", score, scoreMax: max, percentage: Math.round(score / max * 100), details, submittedAt: new Date().toISOString()};
+  const cols = [
+    ["Name", payload.name], ["Class", payload.className], ["Level", ""], ["Score", payload.score], ["Out of", payload.scoreMax],
+    ["Percentage", payload.percentage + "%"], ["Per-question breakdown", payload.details], ["Timestamp (submitted)", payload.submittedAt]
+  ];
+  Q.filter(q => q.kind === "r").forEach((q,i) => { const r = rf.find(x => x.id === q.id); cols.push(["Refleksi " + (i + 1) + " (" + REFS[q.src].replace("Surah ", "") + ")", r ? r.text : ""]); });
+  Object.assign(payload, RESULTS_SHEET, {ref: "main", columns: cols});
+  submit();
+}
+
+async function submit(){
+  setStatus("submitting");
+  if (SHEET_WEBAPP_URL.indexOf("PASTE_YOUR") === 0){ setStatus("notConfigured"); return; }
+  try{
+    await fetch(SHEET_WEBAPP_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload)});
+    setStatus("submitted");
+  }catch(e){ setStatus("failed"); }
+}
+function setStatus(k){
+  status = k; $("status").textContent = t(k);
+  $("retrySub").classList.toggle("hidden", !(k === "failed" || k === "notConfigured"));
+}
+
+function showResults(){
+  const rf = res.filter(r => r.refl).length, rt = Q.filter(q => q.kind === "r").length;
+  $("pct").textContent = payload.percentage + "%"; $("pts").textContent = payload.score + " / " + payload.scoreMax;
+  $("refSum").textContent = t("mcqScore") + " · " + t("refSum").replace("{n}", rf).replace("{t}", rt);
+  $("rlist").innerHTML = res.slice().sort((a,b) => a.id - b.id).map(r => '<li><span>' + t("qn") + ' ' + r.id + (r.refl ? ' (' + t("refl") + ')' : '') + '</span><span class="' + (r.refl || r.ok ? 'pass' : 'fail') + '">' + (r.refl ? t("saved") : (r.ok ? t("pass") : t("fail"))) + '</span></li>').join("");
+  setStatus(status); show("results");
+}
+init();
+</script>
+</body>
+</html>
