@@ -213,8 +213,12 @@
 .arabic{font-size:clamp(1.75rem,5vw,2.25rem);line-height:2;text-align:center}button.option{margin:8px 0}button.option[aria-pressed=true]{border:2px solid #155c56;background:#e8d8a8}button.option:disabled{opacity:1}button.option.good,.good{background:#e5f3e8;color:#236337}button.option.bad,.bad{background:#fbe9e7;color:#932929}article,aside{padding:14px;margin:10px 0;border-radius:12px}progress{width:100%;accent-color:#155c56}#score{border:5px solid #b8912f;border-radius:50%;margin:auto;width:140px;height:140px;display:grid;place-content:center;text-align:center;font-size:1.45rem}footer{padding:20px;text-align:center}button{margin:4px 0}h2{overflow-wrap:anywhere}
 </style>
 <section class="card" id="home"><h2>Apakah fungsi kata ini?</h2><p>8 soalan • 12 minit • 2 soalan bagi setiap tahapan. Baca ayat dan kenal pasti bentuk atau fungsi yang ditanya.</p>
-<p>Tanpa log masuk. Markah dipaparkan pada peranti ini sahaja.</p>
-<button type="button" id="guest" class="primary" onclick="start()">Mula kuiz</button><p>Selepas setiap semakan, baca tadabbur dan renungkan satu soalan dalam hati. Pilih satu amalan di akhir kuiz. Refleksi tidak diberi markah.</p>
+<p>Isi kedua-dua ruangan untuk bermula. Gunakan nama panggilan dan kod kelas. Selepas semakan terakhir, nama, kelas, markah, pecahan setiap soalan dan masa dihantar kepada guru. Refleksi kekal peribadi.</p>
+<form id="entry" autocomplete="off" novalidate>
+<label class="field" for="nick">Nama</label><input type="text" id="nick" dir="auto" required maxlength="32" placeholder="Contoh: Mawar">
+<label class="field" for="group">Kelas</label><input type="text" id="group" dir="auto" required maxlength="32" placeholder="Contoh: QLME 22">
+<div role="alert" id="hint" style="color:#962b21;margin:12px 0"></div>
+<button type="submit" class="primary">Mula Kuiz</button></form><p>Selepas setiap semakan, baca tadabbur dan renungkan satu soalan dalam hati. Pilih satu amalan di akhir kuiz. Refleksi tidak diberi markah.</p>
 <noscript>Buka fail yang dimuat turun dalam Chrome atau Edge dengan JavaScript diaktifkan.</noscript></section>
 <section id="screen-quiz" class="hidden card"></section><section id="results" class="hidden card"></section>
 <footer>AtTartilQI · Where Qur'anic Knowledge Transforms Lives</footer></main>
@@ -241,11 +245,20 @@ let [ref,page,id,tafsir,tad,reflect,amal]=ren[i];
 return '<div class="ren"><h3>Ringkasan tafsir · '+ref+'</h3><p>'+tafsir+'</p><small><a href="https://shamela.ws/book/42/'+id+'" target="_blank" rel="noopener">‘Abd al-Raḥmān al-Sa‘dī, <i>Taysīr al-Karīm al-Raḥmān</i>, hlm. '+page+' ↗</a></small><h3>Tadabbur</h3><p>'+tad+'</p><h3>Refleksi diri</h3><p>'+reflect+'</p><h3>Cadangan amalan</h3><p>'+amal+'</p></div>'}
 function planHtml(){return '<section id="plan"><h2>Satu amalan pilihan saya</h2><p>Pilih satu jika mahu. Pilihan ini kekal dalam sesi ini sahaja.</p>'+ren.map((x,i)=>'<label><input type="radio" name="amal" value="'+i+'"> '+x[6]+'</label>').join('')+'<label>Bila saya akan mulakan?<input type="text" id="bila" placeholder="Contohnya, selepas Maghrib"></label><button onclick="savePlan()">Simpan amalan (.txt)</button><p id="info" role="status"></p></section>'}
 function savePlan(){let selectedPlan=document.querySelector('#plan input:checked');if(!selectedPlan){info.textContent='Pilih satu amalan terlebih dahulu.';return}let item=ren[selectedPlan.value],a=document.createElement('a');a.download='Amalan_QLME.txt';a.href=URL.createObjectURL(new Blob([[item[0],item[5],item[6],bila.value].join('\n')],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);info.textContent='Catatan disediakan untuk dimuat turun.'}
-let order,pos,answers,selected,locked,attempt=0,payload;
+const SHEET_WEBAPP_URL="https://script.google.com/macros/s/AKfycbxIe2ON49g_IFW5Vbez06FShXGeCKpef1jkRe0zUtZv2hQXtNtlJuE0_rEvwEewpspQ/exec";let order,pos,answers,selected,locked,attempt=0,payload;
 const show=id=>{for(let x of [home,box,results])x.classList.toggle('hidden',x!==id);scrollTo(0,0)},box=document.getElementById('screen-quiz');
 function shuffle(a){let b=a.map((_,i)=>i);for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 
-function start(){attempt++;order=shuffle(bank);pos=0;answers=[];render()}
+const registration=document.querySelector('#entry'),student=document.querySelector('#nick'),cohort=document.querySelector('#group'),hint=document.querySelector('#hint');
+registration.onsubmit=event=>{event.preventDefault();start()};
+function start(){
+ for(const field of [student,cohort]){
+ field.value=field.value.trim();
+ if(!field.value.replace(/[\s\u200b-\u200f\u2060]/g,'')){
+ hint.textContent=field===student?'Sila isi nama.':'Sila isi kelas.';
+ field.setAttribute('aria-invalid','true');field.focus();return}
+ field.removeAttribute('aria-invalid')}
+ hint.textContent='';attempt++;order=shuffle(bank);pos=0;answers=[];render()}
 function render(){
 show(box);locked=false;selected=-1;let [ref,verse,q,opts,note]=bank[order[pos]];
 box.innerHTML='<b>Soalan '+(pos+1)+' / 8</b><progress max="8" value="'+(pos+1)+'"></progress><center>'+ref+'</center><p dir="rtl" lang="ar" class="arabic">'+verse+'</p><div id="perkata">'+meaning(order[pos],false)+'</div><h2>'+q+'</h2><div id="choices"></div><aside aria-live="polite" id="why" hidden></aside><button class="primary" id="check" disabled>Semak jawapan</button><button id="forward" hidden>'+(pos===7?'Lihat keputusan':'Soalan seterusnya →')+'</button>';
@@ -257,6 +270,15 @@ forward.onclick=()=>{if(locked){if(++pos===8)show(results);else render()}}
 }
 function finish(){
 let score=answers.filter(x=>!x).length,pct=Math.round(score*100/8);
-results.innerHTML='<div id="score">'+pct+'%<br>'+score+' / 8</div><p id="statusLine"></p><h2>Semakan mengikut tahapan</h2>'+kinds.map((k,i)=>'<b>'+k+' • '+answers.filter((a,j)=>!a&&Math.floor(order[j]/2)===i).length+'/2</b><br>').join('')+planHtml()+'<button class="primary" onclick="start()">Cuba lagi</button> <button onclick="show(home)">Ke mula</button>'+order.map((n,j)=>{let [r,v,q,o,t]=bank[n];return '<article class="'+(answers[j]?'bad':'good')+'">'+(j+1)+'. '+r+' · '+(answers[j]?'Semak semula':'Betul')+'<br><b>'+q+'</b><br>Pilihan anda • '+o[answers[j]]+'<br>Jawapan • '+o[0]+'<br>'+t+'<details><summary>Terjemahan, tadabbur dan amalan</summary>'+meaning(n,true)+lesson(n)+'</details></article>'}).join('')+'<small>Teks Hafs dan analisis kata • Quran.ai, mengikut nombor ayat di atas. Istilah • QLME Intonasi 1–4.</small>';
-statusLine.textContent='Latihan kendiri. Markah tidak dihantar.'}
+results.innerHTML='<h2 id="participant" dir="auto" style="text-align:center"></h2><div id="score">'+pct+'%<br>'+score+' / 8</div><p role="status" id="statusLine"></p><button id="sendAgain" hidden>Cuba hantar semula</button><h2>Semakan mengikut tahapan</h2>'+kinds.map((k,i)=>'<b>'+k+' • '+answers.filter((a,j)=>!a&&Math.floor(order[j]/2)===i).length+'/2</b><br>').join('')+planHtml()+'<button class="primary" onclick="start()">Cuba lagi</button> <button onclick="show(home)">Ke mula</button>'+order.map((n,j)=>{let [r,v,q,o,t]=bank[n];return '<article class="'+(answers[j]?'bad':'good')+'">'+(j+1)+'. '+r+' · '+(answers[j]?'Semak semula':'Betul')+'<br><b>'+q+'</b><br>Pilihan anda • '+o[answers[j]]+'<br>Jawapan • '+o[0]+'<br>'+t+'<details><summary>Terjemahan, tadabbur dan amalan</summary>'+meaning(n,true)+lesson(n)+'</details></article>'}).join('')+'<small>Teks Hafs dan analisis kata • Quran.ai, mengikut nombor ayat di atas. Istilah • QLME Intonasi 1–4.</small>';
+document.getElementById('participant').textContent=student.value+' · '+cohort.value;
+payload={name:student.value,className:cohort.value,level:'',score,scoreMax:8,percentage:pct,details:bank.map((row,i)=>row[0]+' #'+(i+1)+' ('+Number(answers[order.indexOf(i)]===0)+'/1)').join('; '),submittedAt:new Date().toISOString()};
+document.getElementById('sendAgain').onclick=sendResult;sendResult()}
+async function sendResult(){
+ const id=attempt,button=document.getElementById('sendAgain'),line=document.getElementById('statusLine');
+ button.hidden=true;line.textContent='Sedang menghantar…';
+ try{await fetch(SHEET_WEBAPP_URL,{method:'POST',mode:'no-cors',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+ if(id===attempt)line.textContent='Dihantar. Penerimaan oleh Google Sheets belum dapat disahkan.'}
+ catch{if(id===attempt){button.hidden=false;line.textContent='Sambungan gagal. Cuba hantar semula.'}}
+}
 </script></body></html>
